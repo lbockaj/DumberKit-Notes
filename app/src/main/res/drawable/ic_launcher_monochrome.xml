@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a notepad in the DumberKit style: solid, its top band, the row of perforation holes and two ruled lines cut out
+     (white on the icon color, the same size as the other pictograms) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <group
+        android:pivotX="256"
+        android:pivotY="256"
+        android:scaleX="0.43"
+        android:scaleY="0.43">
+        <path
+            android:fillColor="#ffffff"
+            android:fillType="evenOdd"
+            android:pathData="M104,32H408A72,72 0 0 1 480,104V408A72,72 0 0 1 408,480H104A72,72 0 0 1 32,408V104A72,72 0 0 1 104,32ZM74.0,196A22,22 0 1 1 118.0,196A22,22 0 1 1 74.0,196ZM138.0,196A22,22 0 1 1 182.0,196A22,22 0 1 1 138.0,196ZM202.0,196A22,22 0 1 1 246.0,196A22,22 0 1 1 202.0,196ZM266.0,196A22,22 0 1 1 310.0,196A22,22 0 1 1 266.0,196ZM330.0,196A22,22 0 1 1 374.0,196A22,22 0 1 1 330.0,196ZM394.0,196A22,22 0 1 1 438.0,196A22,22 0 1 1 394.0,196ZM78,290H434A14,14 0 0 1 448,304V304A14,14 0 0 1 434,318H78A14,14 0 0 1 64,304V304A14,14 0 0 1 78,290ZM78,372H434A14,14 0 0 1 448,386V386A14,14 0 0 1 434,400H78A14,14 0 0 1 64,386V386A14,14 0 0 1 78,372Z" />
+    </group>
+</vector>

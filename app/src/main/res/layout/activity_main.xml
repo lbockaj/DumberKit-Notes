@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_coordinator"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/main_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- the note list: title, Ab, search, menu; an open note: only its title -->
+        <LinearLayout
+            android:id="@+id/dpad_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dpad_toolbar_height"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/dpad_toolbar_padding"
+            android:paddingEnd="@dimen/dpad_toolbar_padding">
+
+            <TextView
+                android:id="@+id/dpad_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:focusable="false"
+                android:maxLines="1"
+                android:paddingStart="@dimen/small_margin"
+                android:paddingEnd="@dimen/small_margin"
+                android:text="@string/app_launcher_name"
+                android:textSize="@dimen/dpad_title_text_size"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/dpad_letters"
+                style="@style/DpadToolbarButton"
+                android:contentDescription="@string/dpad_jump_to_letter"
+                android:nextFocusLeft="@+id/dpad_more"
+                android:nextFocusRight="@+id/dpad_search"
+                android:src="@drawable/ic_dpad_letters_vector" />
+
+            <ImageButton
+                android:id="@+id/dpad_search"
+                style="@style/DpadToolbarButton"
+                android:contentDescription="@string/search"
+                android:nextFocusLeft="@+id/dpad_letters"
+                android:nextFocusRight="@+id/dpad_more"
+                android:src="@drawable/ic_search_vector" />
+
+            <ImageButton
+                android:id="@+id/dpad_more"
+                style="@style/DpadToolbarButton"
+                android:contentDescription="@string/more_info"
+                android:nextFocusLeft="@+id/dpad_search"
+                android:nextFocusRight="@+id/dpad_letters"
+                android:src="@drawable/ic_three_dots_vector" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/dpad_search_bar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dpad_toolbar_height"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/dpad_toolbar_padding"
+            android:paddingEnd="@dimen/dpad_toolbar_padding"
+            android:visibility="gone">
+
+            <ImageButton
+                android:id="@+id/dpad_search_close"
+                style="@style/DpadToolbarButton"
+                android:contentDescription="@string/back"
+                android:nextFocusRight="@+id/dpad_search_input"
+                android:src="@drawable/ic_arrow_left_vector" />
+
+            <EditText
+                android:id="@+id/dpad_search_input"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="@string/search"
+                android:imeOptions="flagNoExtractUi|actionSearch"
+                android:inputType="text|textNoSuggestions"
+                android:maxLines="1"
+                android:nextFocusLeft="@+id/dpad_search_close"
+                android:paddingStart="@dimen/small_margin"
+                android:paddingEnd="@dimen/small_margin"
+                android:singleLine="true"
+                android:textSize="@dimen/dpad_search_text_size" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Fossify's toolbar is never shown: its menu holds the open note's actions, the Menu key lists them -->
+    <org.fossify.commons.views.MyAppBarLayout
+        android:id="@+id/main_appbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/main_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:menu="@menu/menu" />
+
+    </org.fossify.commons.views.MyAppBarLayout>
+
+    <FrameLayout
+        android:id="@+id/main_holder"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- the open note; laid out (invisible) also while the list shows -->
+        <LinearLayout
+            android:id="@+id/main_linear_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="invisible">
+
+            <include
+                android:id="@+id/search_wrapper"
+                layout="@layout/search_bar" />
+
+            <org.fossify.notes.views.DpadViewPager
+                android:id="@+id/view_pager"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.viewpager.widget.PagerTabStrip
+                    android:id="@+id/pager_tab_strip"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:background="@null"
+                    android:visibility="gone" />
+
+            </org.fossify.notes.views.DpadViewPager>
+        </LinearLayout>
+
+        <RelativeLayout
+            android:id="@+id/dpad_list_holder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/dpad_no_results"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/activity_margin"
+                android:alpha="0.8"
+                android:gravity="center"
+                android:paddingStart="@dimen/activity_margin"
+                android:paddingEnd="@dimen/activity_margin"
+                android:text="@string/no_items_found"
+                android:textSize="@dimen/bigger_text_size"
+                android:textStyle="italic"
+                android:visibility="gone" />
+
+            <org.fossify.commons.views.MyRecyclerView
+                android:id="@+id/dpad_notes_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:descendantFocusability="afterDescendants"
+                android:overScrollMode="ifContentScrolls"
+                android:scrollbars="none"
+                app:layoutManager="org.fossify.commons.views.MyLinearLayoutManager" />
+        </RelativeLayout>
+    </FrameLayout>
+</LinearLayout>

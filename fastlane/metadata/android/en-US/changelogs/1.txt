@@ -1,0 +1,1 @@
+First version for keypad phones: a list of the notes, notes that open for reading, quick new notes named after their first line, checklists for the keys, search inside a note, own About page with the keypad shortcuts and a new icon.

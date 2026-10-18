@@ -1,0 +1,11 @@
+A notes app made for keypad phones – the Qin F21, Dumber Mini, Doov R77 Pro and other small Android phones with a D-pad and a T9 keypad. Text notes and checklists work with the keys alone.
+
+<ul>
+<li><b>All notes in one list</b> – titles with the beginning of the text, jump to a letter, search through the titles and the text.</li>
+<li><b>Read first, type when you want</b> – a note opens for reading, the arrows scroll it; OK starts typing at the end, ↓ at the end stops.</li>
+<li><b>Quick new notes</b> – "+ New note", pick text or checklist and start typing; the note is named after its first line.</li>
+<li><b>Checklists for the keys</b> – OK checks an item, a held OK renames, moves or deletes it, "+ Add items" adds one after another.</li>
+<li><b>No touch needed</b> – no floating buttons, all actions under the Menu key or a held OK, sized for 480×640.</li>
+</ul>
+
+Locked notes, export, automatic backups and the widget come from Fossify Notes, which this app is built on. Free and open source, no ads, no tracking.

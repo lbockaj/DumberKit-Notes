@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dpad_pick_color">Farba</string>
+    <string name="dpad_pick_shade">Odtieň</string>
+    <string name="dpad_touch_input">Povoliť dotykové ovládanie</string>
+    <string name="dpad_jump_to_letter">Prejsť na písmeno</string>
+    <string name="dpad_new_note">Nová poznámka</string>
+    <string name="dpad_done">Hotovo</string>
+    <string name="dpad_add_items">Pridať položky</string>
+    <string name="dpad_about_version">Verzia %s</string>
+    <string name="dpad_about_shortcuts">Skratky klávesnice</string>
+    <string name="dpad_about_license_title">Licencia</string>
+    <string name="dpad_about_license">Slobodný softvér s otvoreným kódom pod licenciou GNU General Public License v3.0. Bez reklám a sledovania.</string>
+    <string name="dpad_about_description">Aplikácia na poznámky pre tlačidlové telefóny ako Qin F21, Dumber Mini alebo Doov R77 Pro. Textové poznámky a zoznamy položiek sa ovládajú smerovými klávesmi a klávesnicou, dotyková obrazovka nie je potrebná.</string>
+    <string name="dpad_key_back">Späť</string>
+    <string name="dpad_key_ok_hold">Podržať OK</string>
+    <string name="dpad_key_down_at_end">↓ na konci</string>
+    <string name="dpad_key_add_items">+ Pridať položky</string>
+    <string name="dpad_about_main">Poznámky</string>
+    <string name="dpad_key_main_up_down">Pohyb v zozname; nad prvou poznámkou: „+ Nová poznámka“, potom horná lišta (skok na písmeno, hľadanie, menu)</string>
+    <string name="dpad_key_main_ok">Otvoriť poznámku; na „+ Nová poznámka“: textová poznámka alebo zoznam položiek, názov dostane podľa prvého riadku</string>
+    <string name="dpad_key_main_ok_hold">Akcie: premenovať, zdieľať, odkaz, zamknúť, exportovať, tlačiť, vymazať</string>
+    <string name="dpad_key_main_star">Skok na písmeno</string>
+    <string name="dpad_key_main_menu">Nová poznámka, otvoriť súbor, nastavenia, o aplikácii</string>
+    <string name="dpad_key_main_back">Skok na prvú poznámku; ďalší Späť zatvorí aplikáciu</string>
+    <string name="dpad_about_note">Textová poznámka</string>
+    <string name="dpad_key_note_up_down">Rolovanie textu; pri písaní: pohyb kurzora</string>
+    <string name="dpad_key_note_ok">Začať písať na konci textu; pri písaní: nový riadok</string>
+    <string name="dpad_key_note_down">Ukončiť písanie</string>
+    <string name="dpad_key_note_menu">Hotovo (pri písaní), premenovať, zdieľať, zamknúť, exportovať, vymazať…</string>
+    <string name="dpad_key_note_back">Späť na poznámky, uloží sa samo</string>
+    <string name="dpad_about_checklist">Zoznam položiek</string>
+    <string name="dpad_key_checklist_up_down">Pohyb po položkách</string>
+    <string name="dpad_key_checklist_ok">Zaškrtnúť alebo odškrtnúť položku</string>
+    <string name="dpad_key_checklist_ok_hold">Premenovať, presunúť na vrch alebo spodok, vymazať</string>
+    <string name="dpad_key_checklist_add">OK v poli pridá položku a čaká na ďalšiu, OK v prázdnom poli ho zatvorí</string>
+</resources>
