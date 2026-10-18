@@ -31,11 +31,9 @@ import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
-import org.fossify.commons.helpers.IS_CUSTOMIZING_COLORS
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.helpers.PROTECTION_FINGERPRINT
 import org.fossify.commons.helpers.SHOW_ALL_TABS
-import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.helpers.isQPlus
 import org.fossify.commons.helpers.isRPlus
 import org.fossify.commons.helpers.isSPlus
@@ -50,9 +48,6 @@ import org.fossify.notes.extensions.cancelScheduledAutomaticBackup
 import org.fossify.notes.extensions.config
 import org.fossify.notes.extensions.requestUnlockNotes
 import org.fossify.notes.extensions.scheduleNextAutomaticBackup
-import org.fossify.notes.extensions.updateWidgets
-import org.fossify.notes.extensions.widgetsDB
-import org.fossify.notes.helpers.ALL_WIDGET_IDS
 import org.fossify.notes.helpers.FONT_SIZE_100_PERCENT
 import org.fossify.notes.helpers.FONT_SIZE_125_PERCENT
 import org.fossify.notes.helpers.FONT_SIZE_150_PERCENT
@@ -112,7 +107,6 @@ class SettingsActivity : SimpleActivity() {
         setupGravity()
         setupCursorPlacement()
         setupIncognitoMode()
-        setupCustomizeWidgetColors()
         setupNotesExport()
         setupNotesImport()
         setupEnableAutomaticBackups()
@@ -221,7 +215,6 @@ class SettingsActivity : SimpleActivity() {
         binding.settingsMonospacedFontHolder.setOnClickListener {
             binding.settingsMonospacedFont.toggle()
             config.monospacedFont = binding.settingsMonospacedFont.isChecked
-            updateWidgets()
         }
     }
 
@@ -289,7 +282,6 @@ class SettingsActivity : SimpleActivity() {
             DpadRadioGroupDialog(this@SettingsActivity, items, config.fontSizePercentage) {
                 config.fontSizePercentage = it as Int
                 binding.settingsFontSize.text = getFontSizePercentText(config.fontSizePercentage)
-                updateWidgets()
             }
         }
     }
@@ -305,7 +297,6 @@ class SettingsActivity : SimpleActivity() {
             DpadRadioGroupDialog(this@SettingsActivity, ArrayList(items), config.gravity) {
                 config.gravity = it as Int
                 binding.settingsGravity.text = getGravityText()
-                updateWidgets()
             }
         }
     }
@@ -336,23 +327,6 @@ class SettingsActivity : SimpleActivity() {
         binding.settingsCursorPlacementHolder.setOnClickListener {
             binding.settingsCursorPlacement.toggle()
             config.placeCursorToEnd = binding.settingsCursorPlacement.isChecked
-        }
-    }
-
-    private fun setupCustomizeWidgetColors() {
-        var allWidgetIds = intArrayOf()
-
-        binding.settingsWidgetColorCustomizationHolder.setOnClickListener {
-            Intent(this, WidgetConfigureActivity::class.java).apply {
-                putExtra(IS_CUSTOMIZING_COLORS, true)
-                putExtra(ALL_WIDGET_IDS, allWidgetIds)
-                startActivity(this)
-            }
-        }
-
-        ensureBackgroundThread {
-            val widgets = widgetsDB.getWidgets().filter { it.widgetId != 0 }
-            allWidgetIds = widgets.map { it.widgetId }.toIntArray()
         }
     }
 

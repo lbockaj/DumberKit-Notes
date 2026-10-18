@@ -26,7 +26,6 @@ import org.fossify.notes.databinding.FragmentChecklistBinding
 import org.fossify.notes.dialogs.EditTaskDialog
 import org.fossify.notes.dialogs.NewChecklistItemDialog
 import org.fossify.notes.extensions.config
-import org.fossify.notes.extensions.updateWidgets
 import org.fossify.notes.helpers.NOTE_ID
 import org.fossify.notes.helpers.NotesHelper
 import org.fossify.notes.interfaces.TasksActionListener
@@ -385,7 +384,6 @@ class TasksFragment : NoteFragment(), TasksActionListener {
 
             ensureBackgroundThread {
                 saveNoteValue(note!!, note!!.value)
-                context?.updateWidgets()
                 activity?.runOnUiThread(callback)
             }
         }

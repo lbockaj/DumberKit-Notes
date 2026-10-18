@@ -48,15 +48,6 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".activities.WidgetConfigureActivity"
-            android:exported="true"
-            android:screenOrientation="portrait"
-            android:theme="@style/MyWidgetConfigTheme">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
-            </intent-filter>
-        </activity>
 
         <activity
             android:name=".activities.DpadAboutActivity"
@@ -100,23 +91,7 @@
             </intent-filter>
         </activity>
 
-        <service
-            android:name=".services.WidgetService"
-            android:exported="true"
-            android:permission="android.permission.BIND_REMOTEVIEWS" />
 
-        <receiver
-            android:name=".helpers.MyWidgetProvider"
-            android:exported="true"
-            android:icon="@drawable/img_widget_preview">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_info" />
-        </receiver>
 
         <receiver
             android:name=".receivers.BootCompletedReceiver"

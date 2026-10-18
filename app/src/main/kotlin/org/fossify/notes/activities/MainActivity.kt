@@ -126,8 +126,6 @@ import org.fossify.notes.extensions.config
 import org.fossify.notes.extensions.notesDB
 import org.fossify.notes.extensions.parseChecklistItems
 import org.fossify.notes.extensions.safeSetSelection
-import org.fossify.notes.extensions.updateWidgets
-import org.fossify.notes.extensions.widgetsDB
 import org.fossify.notes.fragments.TasksFragment
 import org.fossify.notes.fragments.TextFragment
 import org.fossify.notes.helpers.MIME_TEXT_PLAIN
@@ -1402,7 +1400,6 @@ class MainActivity : SimpleActivity() {
             }
 
             notesDB.deleteNote(note)
-            widgetsDB.deleteNoteWidgets(note.id!!)
 
             refreshNotes(noteToRefresh, deleteFile)
         }
@@ -1414,10 +1411,6 @@ class MainActivity : SimpleActivity() {
             val currentNote = note ?: mNotes[0]
             val noteId = currentNote.id
             updateSelectedNote(noteId!!)
-            if (config.widgetNoteId == currentNote.id) {
-                config.widgetNoteId = mCurrentNote.id!!
-                updateWidgets()
-            }
 
             initViewPager()
 
@@ -1616,7 +1609,6 @@ class MainActivity : SimpleActivity() {
     private fun displaySortChecklistDialog() {
         SortChecklistDialog(this, mCurrentNote.id) {
             getPagerAdapter().refreshChecklist(binding.viewPager.currentItem)
-            updateWidgets()
         }
     }
 
@@ -1798,7 +1790,6 @@ class MainActivity : SimpleActivity() {
         ensureBackgroundThread {
             if (firstLine.isNullOrEmpty()) {
                 notesDB.deleteNote(note)
-                widgetsDB.deleteNoteWidgets(id)
                 config.dpadAutoTitleIds -= id.toString()
                 runOnUiThread { initViewPager() }
                 return@ensureBackgroundThread

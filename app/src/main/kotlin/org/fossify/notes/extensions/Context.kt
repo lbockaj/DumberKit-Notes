@@ -2,8 +2,6 @@ package org.fossify.notes.extensions
 
 import android.app.AlarmManager
 import android.app.PendingIntent
-import android.appwidget.AppWidgetManager
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.AlarmManagerCompat
@@ -16,7 +14,6 @@ import org.fossify.notes.databases.NotesDatabase
 import org.fossify.notes.dialogs.UnlockNotesDialog
 import org.fossify.notes.helpers.*
 import org.fossify.notes.interfaces.NotesDao
-import org.fossify.notes.interfaces.WidgetsDao
 import org.fossify.notes.models.Note
 import org.fossify.notes.receivers.AutomaticBackupReceiver
 import org.joda.time.DateTime
@@ -26,19 +23,6 @@ import java.io.FileOutputStream
 val Context.config: Config get() = Config.newInstance(applicationContext)
 
 val Context.notesDB: NotesDao get() = NotesDatabase.getInstance(applicationContext).NotesDao()
-
-val Context.widgetsDB: WidgetsDao get() = NotesDatabase.getInstance(applicationContext).WidgetsDao()
-
-fun Context.updateWidgets() {
-    val widgetIDs = AppWidgetManager.getInstance(applicationContext)?.getAppWidgetIds(ComponentName(applicationContext, MyWidgetProvider::class.java)) ?: return
-    if (widgetIDs.isNotEmpty()) {
-        Intent(applicationContext, MyWidgetProvider::class.java).apply {
-            action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
-            putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, widgetIDs)
-            sendBroadcast(this)
-        }
-    }
-}
 
 fun Context.getPercentageFontSize() = resources.getDimension(org.fossify.commons.R.dimen.middle_text_size) * (config.fontSizePercentage / 100f)
 

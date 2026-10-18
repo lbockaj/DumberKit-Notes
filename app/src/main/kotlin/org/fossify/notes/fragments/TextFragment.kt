@@ -34,7 +34,6 @@ import org.fossify.notes.extensions.config
 import org.fossify.notes.extensions.enforcePlainText
 import org.fossify.notes.extensions.getPercentageFontSize
 import org.fossify.notes.extensions.maybeRequestIncognito
-import org.fossify.notes.extensions.updateWidgets
 import org.fossify.notes.helpers.MyMovementMethod
 import org.fossify.notes.helpers.NOTE_ID
 import org.fossify.notes.helpers.NotesHelper
@@ -336,7 +335,6 @@ class TextFragment : NoteFragment() {
         if (newText != null && (newText != oldText || force)) {
             note!!.value = newText
             saveNoteValue(note!!, newText, callback)
-            requireContext().updateWidgets()
         }
     }
 

@@ -117,5 +117,5 @@ DumberKit: Notes is free software under the [GNU General Public License v3.0](LI
 
 The core of the app is [Fossify Notes](https://github.com/FossifyOrg/Notes) and its
 [Commons](https://github.com/FossifyOrg/Commons) library (GPL-3.0) – the note database, checklists, locking, export,
-backups, the widget, themes and translations come from there. DumberKit: Notes is a modified version, reworked in 2026
+backups, themes and translations come from there. DumberKit: Notes is a modified version, reworked in 2026
 for keypad navigation and small screens. Thanks to the Fossify team and its translators.

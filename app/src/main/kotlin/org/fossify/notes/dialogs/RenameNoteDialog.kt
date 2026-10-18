@@ -9,7 +9,6 @@ import org.fossify.notes.activities.SimpleActivity
 import org.fossify.notes.databinding.DialogRenameNoteBinding
 import org.fossify.notes.extensions.config
 import org.fossify.notes.extensions.notesDB
-import org.fossify.notes.extensions.updateWidgets
 import org.fossify.notes.helpers.NotesHelper
 import org.fossify.notes.helpers.confirmOnOk
 import org.fossify.notes.models.Note
@@ -83,7 +82,6 @@ class RenameNoteDialog(val activity: SimpleActivity, val note: Note, val current
                     }
                 }
 
-                activity.baseContext.updateWidgets()
             }
         }
     }

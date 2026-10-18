@@ -25,4 +25,5 @@ Based on Fossify Notes 1.7.0.
   gone, a note always opens from the list for reading
 
 ### Removed
+- The home screen widget (not much use on keypad phones)
 - Fossify's About, FAQ, donation and contributor screens and translations with less than ~10 % of the texts
