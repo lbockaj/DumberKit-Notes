@@ -2,14 +2,12 @@
 <resources>
     <string name="app_launcher_name">Notoj</string>
     <string name="new_note">Krei novan noton</string>
-    <string name="open_note">Malfermi noton</string>
     <string name="delete_note">Forviŝi noton</string>
     <string name="delete_note_prompt_message">Ĉu vi certe volas forviŝi la noton «%s»\?</string>
     <string name="pick_a_note">Elekti noton</string>
     <string name="rename_note">Ŝanĝi la nomon de noto</string>
     <string name="general_note">Ĝenerala noto</string>
     <string name="create_new_note">Krei novan noton</string>
-    <string name="show_note_title">Montri titolo de noto</string>
     <string name="new_note_type">Speco de nova noto:</string>
     <string name="text_note">Teksta noto</string>
     <string name="lock_note">Ŝlosi noton</string>
@@ -28,15 +26,12 @@
     <string name="export_notes">Eksporti notojn</string>
     <string name="delete_checked_items">Forigi ŝaltitajn elementojn</string>
     <string name="import_notes">Importi notojn</string>
-    <string name="faq_1_text">Se vi nur havas unu aktivan fenestraĵon, vi povas aŭ rekrei ĝin aŭ uzi la butonon en la aplikaĵaj agordoj por tajlori ĝin. Se vi havas plurajn aktivajn fenestraĵojn, la butono en la aplikaĵaj agordoj ne disponeblos. Ĉar la aplikaĵo subtenas apartan tajloradon de koloroj de fenestraĵoj, vi devos rekrei la fenestraĵon kiun vi volas tajlori.</string>
-    <string name="note_shown_widget">Noto montrita en la fenestraĵo:</string>
     <string name="cannot_share_empty_text">Ne eblas kunhavigi malplenan tekston</string>
     <string name="add_to_note">Aldoni al noto</string>
     <string name="note_content_locked">La enhavo de la noto estas malŝlosita.</string>
     <string name="locking_warning">ATENTU: Se vi forgesas la pasvorton de la noto, vi ne povos restaŭri ĝin nek atingi ĝian enhavon.</string>
     <string name="delete_file_itself">Ankaŭ forigi la dosieron \"%s\"</string>
     <string name="password_protect_note_deletion">Protekti forigon de notoj per pasvorto</string>
-    <string name="widget_config">Dankon pro uzi Fossify Notojn.\nPor pli da aplikaĵoj de Fossify, bonvolu viziti fossify.org.</string>
     <string name="no_title">Bonvolu nomi vian noton</string>
     <string name="title_taken">Jam ekzistas noto kun tiu titolo</string>
     <string name="unlock_notes">Malŝlosi notojn</string>
@@ -45,7 +40,6 @@
     <string name="new_checklist">Nova kontrololisto</string>
     <string name="cannot_load_over_internet">La aplikaĵo ne kapablas ŝargi dosierojn interrete</string>
     <string name="alignment">Ĝisrandigo</string>
-    <string name="faq_1_title">Kiel mi povas ŝanĝi la koloron de la fenestraĵo?</string>
     <string name="import_notes_pro">Importi notojn (Pro)</string>
     <string name="unsaved_changes_warning">Estas nekonservitaj ŝanĝoj. Kion vi volas fari kun ili?</string>
     <string name="place_cursor_end">Movi la kursoron al la fino de la noto</string>
@@ -58,7 +52,6 @@
     <string name="allow_alarm_automatic_backups">Por aŭtomate savkopii notojn, bonvolu koncedi al la aplikaĵo permeson de plani precizajn alarmojn.</string>
     <string name="export_as_file">Eksporti kiel dosiero</string>
     <string name="file_too_large">Dosiero tro grandas, la limo estas 1 MB</string>
-    <string name="this_note_is_linked">Tiu ĉi noto estas ligita al loka dosiero.</string>
     <string name="display_success_message">Montri mesaĝon post sukcese konservi</string>
     <string name="links_and_emails_clickable">Alklakebligi ligilojn kaj retpoŝtadresojn</string>
     <string name="use_incognito_mode">Uzi privatan reĝimon de klavaroj</string>
@@ -67,9 +60,6 @@
     <string name="checklist">Kontrololisto</string>
     <string name="checklists">Kontrololistoj</string>
     <string name="add_new_checklist_item">Aldoni novan elementon de kontrololisto</string>
-    <string name="add_new_checklist_items">Aldoni novajn elementojn de kontrololisto</string>
-    <string name="checklist_is_empty">La kontrololisto malplenas</string>
-    <string name="add_to_the_top">Aldoni supre</string>
     <string name="note_saved_successfully">La noto \"%s\" estis sukcese konservita</string>
     <string name="note_exported_successfully">La noto \"%s\" estis sukcese eksportita</string>
     <plurals name="num_checked_items">

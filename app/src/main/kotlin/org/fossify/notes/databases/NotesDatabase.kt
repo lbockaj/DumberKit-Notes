@@ -7,14 +7,11 @@ import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import org.fossify.commons.helpers.PROTECTION_NONE
-import org.fossify.notes.R
 import org.fossify.notes.helpers.DEFAULT_WIDGET_TEXT_COLOR
 import org.fossify.notes.interfaces.NotesDao
 import org.fossify.notes.interfaces.WidgetsDao
 import org.fossify.notes.models.Note
-import org.fossify.notes.models.NoteType
 import org.fossify.notes.models.Widget
-import java.util.concurrent.Executors
 
 @Database(entities = [Note::class, Widget::class], version = 4)
 abstract class NotesDatabase : RoomDatabase() {
@@ -32,13 +29,8 @@ abstract class NotesDatabase : RoomDatabase() {
             if (db == null) {
                 synchronized(NotesDatabase::class) {
                     if (db == null) {
+                        // no "General note" on the first start: the list starts empty, with only "+ New note"
                         db = Room.databaseBuilder(context.applicationContext, NotesDatabase::class.java, "notes.db")
-                            .addCallback(object : Callback() {
-                                override fun onCreate(db: SupportSQLiteDatabase) {
-                                    super.onCreate(db)
-                                    insertFirstNote(context)
-                                }
-                            })
                             .addMigrations(MIGRATION_1_2)
                             .addMigrations(MIGRATION_2_3)
                             .addMigrations(MIGRATION_3_4)
@@ -52,14 +44,6 @@ abstract class NotesDatabase : RoomDatabase() {
 
         fun destroyInstance() {
             db = null
-        }
-
-        private fun insertFirstNote(context: Context) {
-            Executors.newSingleThreadScheduledExecutor().execute {
-                val generalNote = context.resources.getString(R.string.general_note)
-                val note = Note(null, generalNote, "", NoteType.TYPE_TEXT, "", PROTECTION_NONE, "")
-                db!!.NotesDao().insertOrUpdate(note)
-            }
         }
 
         private val MIGRATION_1_2 = object : Migration(1, 2) {

@@ -8,8 +8,6 @@
     <string name="pick_a_note">Pioc nóta</string>
     <string name="rename_note">Athainmnigh nóta</string>
     <string name="general_note">Nóta ginearálta</string>
-    <string name="note_shown_widget">Nóta léirithe sa ghiuirléid:</string>
-    <string name="show_note_title">Taispeáin teideal an nóta</string>
     <string name="new_note_type">Cineál nóta nua:</string>
     <string name="text_note">Nóta téacs</string>
     <string name="lock_note">Nóta glas</string>
@@ -37,11 +35,8 @@
     <string name="export_notes">Nótaí easpórtála</string>
     <string name="import_notes">Nótaí Iompórtáil</string>
     <string name="import_notes_pro">Iompórtáil nótaí (Pro)</string>
-    <string name="faq_1_text">Sa chás nach bhfuil ach 1 ghiuirléid ghníomhach agat, is féidir leat é a athchruthú, nó úsáid a bhaint as an gcnaipe i socruithe an aip chun é a shaincheapadh. Má tá giuirléidí gníomhacha iolracha agat, ní bheidh an cnaipe sna socruithe app ar fáil. Toisc go dtacaíonn an app le saincheaptha dath in aghaidh an ghiuirléid, beidh ort a athchruthú an ghiuirléid is mian leat a shaincheapadh.</string>
-    <string name="widget_config">Go raibh maith agat as Fossify Notes a úsáid.\nLe haghaidh tuilleadh aipeanna ó Fossify, tabhair cuairt ar fossify.org.</string>
     <string name="new_note">Cuir nóta nua leis</string>
     <string name="title_taken">Tá nóta leis an teideal sin ann cheana</string>
-    <string name="open_note">Nóta oscailte</string>
     <string name="open_file">Comhad a oscailt</string>
     <string name="create_new_note">Cruthaigh nóta nua</string>
     <string name="locking_warning">RABHADH: Má dhéanann tú dearmad ar phasfhocal na nótaí, ní bheidh tú in ann é a aisghabháil ná rochtain a fháil ar ábhar na nótaí a thuilleadh.</string>
@@ -59,7 +54,6 @@
     <string name="note_exported_successfully">Tabhair faoi deara gur éirigh le heaspórtáil \"%s\"</string>
     <string name="show_keyboard">Taispeáin méarchlár ar am tosaithe</string>
     <string name="place_cursor_end">Cuir cúrsóir go dtí deireadh an nóta</string>
-    <string name="this_note_is_linked">Tá an nóta seo nasctha le comhad áitiúil.</string>
     <string name="monospaced_font">Úsáid cló aonspásáilte</string>
     <string name="display_success_message">Taispeáin teachtaireachtaí ratha a shábháil</string>
     <string name="show_word_count">Taispeáin líon na bhfocal</string>
@@ -74,11 +68,7 @@
     <string name="add_new_checklist_item">Cuir mír seicliosta nua leis</string>
     <string name="checklist">Seicliosta</string>
     <string name="checklists">Seicliostaí</string>
-    <string name="add_new_checklist_items">Cuir míreanna seicliosta nua leis</string>
     <string name="delete_checked_items">Scrios míreanna ticeáilte</string>
-    <string name="add_to_the_top">Cuir leis an mbarr</string>
-    <string name="faq_1_title">Conas is féidir liom dath an ghiuirléid a athrú?</string>
-    <string name="checklist_is_empty">Tá an seicliosta folamh</string>
     <string name="use_for_this_checklist">Le húsáid don liosta seiceála seo amháin</string>
     <string name="uncheck_all_items">Díthiceáil gach mír</string>
 </resources>

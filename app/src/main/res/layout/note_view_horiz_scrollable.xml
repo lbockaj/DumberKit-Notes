@@ -6,7 +6,7 @@
     android:scrollbarSize="5dp"
     android:scrollbars="horizontal">
 
-    <org.fossify.commons.views.MyEditText
+    <org.fossify.notes.views.DpadNoteEditText
         android:id="@+id/text_note_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

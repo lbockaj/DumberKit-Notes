@@ -51,13 +51,18 @@ A note opens for reading: the phone's keyboard stays off and the arrows scroll t
 | --- | --- |
 | **↑ / ↓** | Scroll the text; while typing: move the cursor |
 | **OK** | Start typing at the end of the text; while typing: a new line |
-| **↓** at the end of the text | Stop typing |
+| **Hold Back** while typing | Stop typing, the note is saved (the top bar shows this while typing) |
+| **↓** on the last line while typing | The bar at the bottom: save, bullets, numbering, date and time, undo and the note's actions (⋮); **← / →** move in it, the top bar names the button, **↑** goes back to the text |
 | **Menu** | *Done* (while typing), search in the note, undo / redo, rename, share, lock, export, print, delete… |
 | **Back** | Back to the notes – the note is saved automatically |
 
 Typing works with the phone's own keyboard, e.g. [Traditional T9](https://github.com/sspanak/tt9); while typing, Back
 deletes the last letter like the keyboard does. **Search** in the note highlights the matches and scrolls to them,
 **OK** in its field jumps to the next one.
+
+Bullets ("• ") and numbers ("1. ") are plain text at the start of a line: **OK** at the end of such a line starts the
+next one with the next bullet or number, **OK** on a line with only a bullet or number ends the list. A note named after
+its first line leaves the bullet or number out of the name.
 
 ### A checklist
 
@@ -87,7 +92,9 @@ Every option is a row you can reach with the arrows, the lists open as dialogs w
 - **Allow touch input** – off by default.
 - The usual Fossify options: font size, text alignment, word count, clickable links, monospaced font, line wrap,
   incognito keyboard, autosave, password protection, automatic backups, exporting and importing notes.
-- **Colors** – *System* (follows Android), light, dark and other themes; the app icon is amber by default and any other
+- **Passwords** – locked notes and the password protection use a PIN typed on the keypad into one line (Delete removes
+  the last digit, OK confirms), no number pad on the screen and no pattern.
+- **Colors** – *System* (follows Android), light, dark and other themes; the app icon is yellow by default and any other
   color can be picked.
 - **About** – the version and the keys of every screen.
 - **Language** – on Android 13 and newer the app's own language can be picked; it comes in over 50 languages from
@@ -96,7 +103,7 @@ Every option is a row you can reach with the arrows, the lists open as dialogs w
 ## Install
 
 There's no release yet; build the APK yourself (see below), open it on the phone and allow installing apps from that
-source when Android asks. Start **Notes** with the amber icon.
+source when Android asks. Start **Notes** with the yellow icon.
 
 Requires Android 8.0 or newer.
 

@@ -5,7 +5,6 @@
     <string name="new_note">Pridėti naują įrašą</string>
     <string name="no_title">Įrašo pavadinimas</string>
     <string name="title_taken">Įrašas tokiu pavadinimu jau egzistuoja</string>
-    <string name="open_note">Atverti įrašą</string>
     <string name="delete_note">Ištrinti įrašą</string>
     <string name="delete_note_prompt_message">Ar tikrai norite ištrinti įrašą \"%s\"\?</string>
     <string name="pick_a_note">Pasirinkti įrašą</string>
@@ -14,7 +13,6 @@
     <string name="create_new_note">Kurti naują įrašą</string>
     <string name="add_to_note">Papildyti įrašą</string>
     <string name="unsaved_changes_warning">Turite neišsaugotų pakeitimų. Ką norite su jais daryti\?</string>
-    <string name="note_shown_widget">Užrašas rodomas skydelyje:</string>
     <string name="new_note_type">Naujo užrašo tipas:</string>
     <string name="text_note">Tekstinis užrašas</string>
     <string name="note_content_locked">Pastabų turinys yra užrakintas.</string>
@@ -47,8 +45,5 @@
     <string name="enable_line_wrap">naudoti eilutės perkėlimą</string>
     <string name="checklist">Kontrolinis sąrašas</string>
     <string name="add_new_checklist_item">Pridėti naują kontrolinio sąrašo objektą</string>
-    <string name="add_new_checklist_items">Pridėti naujus kontrolinio sąrašo objektus</string>
-    <string name="checklist_is_empty">Kontrolinis sąršas tuščias</string>
     <string name="import_folder">Importuoti aplanką</string>
-    <string name="faq_1_title">Kaip pakeisti valdiklių spalvą\?</string>
     </resources>

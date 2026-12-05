@@ -5,7 +5,6 @@
     <string name="new_note">نواں نوٹ پایو</string>
     <string name="no_title">نوٹ دا ناں پایو</string>
     <string name="title_taken">ایہہ سرلیکھ ہور نوٹ پہلاں ہی ورتیا سی</string>
-    <string name="open_note">نوٹ کھُلھو</string>
     <string name="delete_note">نوٹ مٹاؤ</string>
     <string name="delete_note_prompt_message">پکے، «%s» مٹاؤ؟</string>
     <string name="pick_a_note">اِک نوٹ چݨو</string>
@@ -14,8 +13,6 @@
     <string name="create_new_note">نواں نوٹ بݨاؤ</string>
     <string name="add_to_note">نوٹ وچ جوڑو</string>
     <string name="unsaved_changes_warning">کجھ تبدیکیاں نہیں سامبھیاں ہن۔ کیہ کرنا چاہندے او؟</string>
-    <string name="note_shown_widget">وِجٹ وچ نوٹ ویکھدا:</string>
-    <string name="show_note_title">نوٹ دا سرلیکھ ویکھو</string>
     <string name="new_note_type">نویں نوٹ دی قسم:</string>
     <string name="text_note">لکھت دا نوٹ</string>
     <string name="lock_note">نوٹ تالؕا مارنا</string>
@@ -55,12 +52,9 @@
     <string name="checklist">چیک‌لسٹ</string>
     <string name="checklists">چیک‌لسٹاں</string>
     <string name="add_new_checklist_item">چیک‌لِسٹ وچ نواں حصہ پایو</string>
-    <string name="add_new_checklist_items">چیک‌لِسٹ وچ نویں حصے پایو</string>
-    <string name="checklist_is_empty">چیک‌لِسٹ وچ نوٹ کوئی نہیں</string>
     <string name="delete_checked_items">کیٹیاں ائیٹماں نوں ہٹاؤ</string>
     <string name="import_folder">فولڈر ایمپورٹ کرو</string>
     <string name="export_notes">سارے نوٹ ایکسپورٹ کرو</string>
     <string name="import_notes">نوٹ ایمپورٹ کرو</string>
     <string name="import_notes_pro">نوٹ ایمپورٹ کرو (فیز ورژن)</string>
-    <string name="faq_1_title">میں وِجٹ دا رنگ کیویں بدل سکدا ہاں؟</string>
     </resources>

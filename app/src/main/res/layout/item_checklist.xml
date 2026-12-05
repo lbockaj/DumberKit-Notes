@@ -10,7 +10,7 @@
     android:focusable="true"
     android:foreground="@drawable/selector"
     android:minHeight="@dimen/checklist_height"
-    android:paddingStart="@dimen/normal_margin"
+    android:paddingStart="@dimen/dpad_task_row_padding_start"
     android:paddingEnd="@dimen/small_margin">
 
     <org.fossify.commons.views.MyAppCompatCheckbox

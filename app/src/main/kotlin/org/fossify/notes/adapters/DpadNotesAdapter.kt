@@ -1,6 +1,7 @@
 package org.fossify.notes.adapters
 
 import android.content.Context
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.ImageView
@@ -11,9 +12,11 @@ import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beGoneIf
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getProperTextColor
+import org.fossify.commons.extensions.getTextSize
 import org.fossify.commons.views.MyTextView
 import org.fossify.notes.R
 import org.fossify.notes.extensions.parseChecklistItems
+import org.fossify.notes.helpers.DpadLists
 import org.fossify.notes.helpers.applyDpadFocusHighlight
 import org.fossify.notes.models.Note
 import org.fossify.notes.models.NoteType
@@ -40,9 +43,9 @@ fun Note.dpadPreview(context: Context): String {
         return if (todo.isEmpty()) count else "$count · $todo".take(PREVIEW_LENGTH)
     }
 
-    // lines joined, so two short lines don't leave the second preview line empty; a first line that is the title
-    // already (a new note is named after it) isn't repeated
-    val lines = value.take(PREVIEW_LENGTH * 2).lines().map { it.trim() }.filter { it.isNotEmpty() }
+    // lines joined, so the one preview line shows more than a short first line; a first line that is the title
+    // already (a new note is named after it) isn't repeated; the " · " between the lines replaces bullets and numbers
+    val lines = value.take(PREVIEW_LENGTH * 2).lines().map { DpadLists.withoutPrefix(it.trim()).trim() }.filter { it.isNotEmpty() }
     return lines.drop(if (lines.firstOrNull() == title) 1 else 0).joinToString(" · ").take(PREVIEW_LENGTH)
 }
 
@@ -63,14 +66,24 @@ class DpadNotesAdapter(
         val row = getItem(position)
         val view = holder.itemView
         val textColor = view.context.getProperTextColor()
-        view.findViewById<MyTextView>(R.id.dpad_note_title).apply {
+        // like the lists of DumberKit Contacts and Messages: the title at the font size of the settings, the preview smaller
+        val fontSize = view.context.getTextSize()
+        val title = view.findViewById<MyTextView>(R.id.dpad_note_title).apply {
             text = row.note.title
             setTextColor(textColor)
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
         }
-        view.findViewById<MyTextView>(R.id.dpad_note_preview).apply {
+        val preview = view.findViewById<MyTextView>(R.id.dpad_note_preview).apply {
             text = row.preview
             setTextColor(textColor)
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 0.8f)
             beGoneIf(row.preview.isEmpty())
+        }
+        // every row as tall as one with a preview, also a note with only a title or a locked one (its title centered)
+        view.minimumHeight = view.paddingTop + view.paddingBottom + title.lineHeight + preview.lineHeight
+        view.findViewById<ImageView>(R.id.dpad_note_type).apply {
+            setImageResource(if (row.note.type == NoteType.TYPE_CHECKLIST) R.drawable.ic_dpad_checklist_note else R.drawable.ic_dpad_text_note)
+            applyColorFilter(textColor)
         }
         view.findViewById<ImageView>(R.id.dpad_note_lock).apply {
             beVisibleIf(row.note.isLocked())

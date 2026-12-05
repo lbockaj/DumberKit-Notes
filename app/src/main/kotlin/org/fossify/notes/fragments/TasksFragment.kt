@@ -24,7 +24,6 @@ import org.fossify.notes.helpers.focusedAdapterPosition
 import org.fossify.notes.adapters.TasksAdapter
 import org.fossify.notes.databinding.FragmentChecklistBinding
 import org.fossify.notes.dialogs.EditTaskDialog
-import org.fossify.notes.dialogs.NewChecklistItemDialog
 import org.fossify.notes.extensions.config
 import org.fossify.notes.helpers.NOTE_ID
 import org.fossify.notes.helpers.NotesHelper
@@ -50,7 +49,6 @@ class TasksFragment : NoteFragment(), TasksActionListener {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         binding = FragmentChecklistBinding.inflate(inflater, container, false)
         noteId = requireArguments().getLong(NOTE_ID, 0L)
-        setupFragmentColors()
         return binding.root
     }
 
@@ -107,37 +105,11 @@ class TasksFragment : NoteFragment(), TasksActionListener {
             return
         }
 
-        setupFragmentColors()
         checkLockState()
         setupAdapter()
         if (startAddingWhenLoaded) {
             startAddingWhenLoaded = false
             addTasks()
-        }
-    }
-
-    private fun setupFragmentColors() {
-        val adjustedPrimaryColor = requireActivity().getProperPrimaryColor()
-        binding.checklistFab.apply {
-            setColors(
-                requireActivity().getProperTextColor(),
-                adjustedPrimaryColor,
-                adjustedPrimaryColor.getContrastColor()
-            )
-
-            setOnClickListener {
-                showNewItemDialog()
-                tasksAdapter?.finishActMode()
-            }
-        }
-
-        binding.fragmentPlaceholder.setTextColor(requireActivity().getProperTextColor())
-        binding.fragmentPlaceholder2.apply {
-            setTextColor(adjustedPrimaryColor)
-            underlineText()
-            setOnClickListener {
-                showNewItemDialog()
-            }
         }
     }
 
@@ -148,35 +120,10 @@ class TasksFragment : NoteFragment(), TasksActionListener {
 
         binding.apply {
             checklistContentHolder.beVisibleIf(!note!!.isLocked() || shouldShowLockedContent)
-            // the "+ Add items" row instead
-            checklistFab.beGone()
             setupLockedViews(this.toCommonBinding(), note!!)
         }
         if (isMenuVisible) {
             focusNote()
-        }
-    }
-
-    private fun showNewItemDialog() {
-        NewChecklistItemDialog(activity as SimpleActivity, noteId) { titles ->
-            var currentMaxId = tasks.maxByOrNull { item -> item.id }?.id ?: 0
-            val newItems = ArrayList<Task>()
-
-            titles.forEach { title ->
-                title.split("\n").map { it.trim() }.filter { it.isNotBlank() }.forEach { row ->
-                    newItems.add(Task(currentMaxId + 1, System.currentTimeMillis(), row, false))
-                    currentMaxId++
-                }
-            }
-
-            if (config?.addNewChecklistItemsTop == true) {
-                tasks.addAll(0, newItems)
-            } else {
-                tasks.addAll(newItems)
-            }
-
-            saveNote()
-            setupAdapter()
         }
     }
 
@@ -403,8 +350,6 @@ class TasksFragment : NoteFragment(), TasksActionListener {
     private fun updateUIVisibility() {
         binding.apply {
             // an empty checklist still has its "+ Add items" row
-            fragmentPlaceholder.beGone()
-            fragmentPlaceholder2.beGone()
             checklistList.beVisible()
         }
     }

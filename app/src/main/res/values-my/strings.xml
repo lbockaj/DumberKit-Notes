@@ -5,7 +5,6 @@
     <string name="new_note">မှတ်စုအသစ်</string>
     <string name="no_title">ကျေးဇူးပြု၍မှတ်စုအသစ်​ခေါင်းစဥ် ပေးပါ</string>
     <string name="title_taken">ပေးထား​​သော​ခေါင်းစဥ်ဖြင့် မှတ်စုတစ်ခုရှိပြီးသား</string>
-    <string name="open_note">မှတ်စုကိုဖွင့်</string>
     <string name="delete_note">မှတ်စုကိုဖျက်</string>
     <string name="delete_note_prompt_message">ဒီမှတ်စုကိုဖျက်ရန်ကျိန်း​သေပြီလား။ \"%s\"?</string>
     <string name="pick_a_note">မှတ်စုတစ်ခုကို​ရွေး</string>
@@ -14,8 +13,6 @@
     <string name="create_new_note">မှတ်စုအသစ်တစ်ခု ဖန်တီးမည်</string>
     <string name="add_to_note">မှတ်စုထဲသို့ ထည့်ပါ</string>
     <string name="unsaved_changes_warning">သင်မသိမ်းဆည်းရ​သေး​​သော​ ပြောင်းလဲမှုအချို့ ကိုဘာလုပ် ချင်ပါသလဲ</string>
-    <string name="note_shown_widget">ဝစ်ဂျစ်တ်တွင် ပြ​သော မှတ်စု</string>
-    <string name="show_note_title">မှတ်စု​ခေါင်းစဥ်ကို ပြပါ</string>
     <string name="new_note_type">မှတ်စု ပုံစံအသစ်</string>
     <string name="text_note">စာသားမှတ်စု</string>
     <string name="lock_note">မှတ်စုကို​လော့ခ် ခတ်</string>
@@ -57,14 +54,9 @@
     <string name="checklist">အမှန်ခြစ် စာရင်း</string>
     <string name="checklists">အမှန်ခြစ် စာရင်းများ</string>
     <string name="add_new_checklist_item">အမှန်ခြစ် စာရင်းအသစ်</string>
-    <string name="add_new_checklist_items">အမှတ်ခြစ် စာရင်းအသစ်များ</string>
-    <string name="checklist_is_empty">အမှန်ခြစ် စာရင်း မှာဘာမှမရှိပါ</string>
     <string name="delete_checked_items">ပြီးသွား​သောအရာများကို ဖယ်ရှားပါ</string>
-    <string name="add_to_the_top">အ​ပေါ်ဆုံးကို ပို့ပါ</string>
     <string name="import_folder">ဖိုဒါကို သွင်းမည်</string>
     <string name="export_notes">မှတ်စုများကိုထုတ်မည်</string>
     <string name="import_notes">မှတ်စုများကို သွင်းမည်</string>
     <string name="import_notes_pro">မှတ်စုများကို သွင်းမည်(ပရိုဗားရှင်း)</string>
-    <string name="faq_1_title">ဝစ်ဂျစ်တ်အ​ရောင်ဘယ်လို ချိန်းနိုင်မလဲ</string>
-    <string name="faq_1_text">သင့်မှာ ဝစ်ဂျစ်တ်တစ်ခုတည်းသာ ဖန်တီးထားလျှင် အသစ်ပြန်ဖန်တီးတာဖြစ်​စေ အက်ပ်ဆက်တင်ထဲက​နေဖြစ်​စေ ပြောင်းလဲနိုင်ပါတယ်။သင်မှာဝစ်ဂျစ်တ် အများအပြားရှိရင်​တော့ အက်ပ်ဆက်တင်ထဲ က​နေ​​ပြောင်းလဲလို့မရနိုင်ပါ။သင်​ပြောင်းလဲလိုတဲ့ ဝစ်ဂျစ်တ်တစ်ခုချင်းစီကို ပြန်ဖန်တီးဖို့လိုပါတယ်။</string>
 </resources>

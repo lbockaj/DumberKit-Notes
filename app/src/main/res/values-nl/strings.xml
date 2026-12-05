@@ -5,7 +5,6 @@
     <string name="new_note">Nieuwe notitie</string>
     <string name="no_title">Geef de notitie een naam</string>
     <string name="title_taken">Notitie met deze naam bestaat reeds</string>
-    <string name="open_note">Notitie openen</string>
     <string name="delete_note">Notitie verwijderen</string>
     <string name="delete_note_prompt_message">De notitie \"%s\" verwijderen\?</string>
     <string name="pick_a_note">Kies een notitie</string>
@@ -14,8 +13,6 @@
     <string name="create_new_note">Nieuwe notitie maken</string>
     <string name="add_to_note">Aan notitie toevoegen</string>
     <string name="unsaved_changes_warning">Wijzigingen zijn nog niet opgeslagen</string>
-    <string name="note_shown_widget">Notitie in widget tonen:</string>
-    <string name="show_note_title">Titel van notitie tonen</string>
     <string name="new_note_type">Type notitie:</string>
     <string name="text_note">Tekst</string>
     <string name="lock_note">Notitie vergrendelen</string>
@@ -61,19 +58,12 @@
     <string name="checklist">Lijst</string>
     <string name="checklists">Lijsten</string>
     <string name="add_new_checklist_item">Item toevoegen</string>
-    <string name="add_new_checklist_items">Items toevoegen</string>
-    <string name="checklist_is_empty">De lijst is leeg</string>
     <string name="delete_checked_items">Afgevinkte items wissen</string>
-    <string name="add_to_the_top">Bovenaan toevoegen</string>
     <string name="import_folder">Map importeren</string>
     <string name="export_notes">Notities exporteren</string>
     <string name="import_notes">Notities importeren</string>
     <string name="import_notes_pro">Notities importeren (Pro)</string>
-    <string name="faq_1_title">Hoe verander ik de kleuren van de widgets\?</string>
-    <string name="faq_1_text">Gebruik de optie in de instellingen van de app om de kleuren aan te passen, of maak de widget opnieuw aan. Indien er meerdere widgets van deze app actief zijn, zal deze optie niet beschikbaar zijn. De kleuren zijn dan alleen aan te passen door de widget opnieuw aan te maken.</string>
-    <string name="widget_config">Kijk op fossify.org voor meer eenvoudig te gebruiken apps.</string>
     <string name="password_protect_note_deletion">Wachtwoordbeveiliging voor het verwijderen van notities</string>
-    <string name="this_note_is_linked">Deze notities is gekoppeld aan een lokaal bestand.</string>
     <string name="allow_alarm_automatic_backups">Om automatisch een back-up te maken van notities moet de app toestemming krijgen om precieze alarmen in te plannen.</string>
     <plurals name="num_checked_items">
         <item quantity="one">%d afgevinkt item</item>

@@ -9,7 +9,6 @@ import org.fossify.commons.helpers.ExportResult
 import org.fossify.commons.helpers.PROTECTION_NONE
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.notes.R
-import org.fossify.notes.extensions.config
 import org.fossify.notes.extensions.notesDB
 import org.fossify.notes.models.Note
 import org.fossify.notes.models.NoteType
@@ -19,12 +18,6 @@ import java.io.OutputStream
 class NotesHelper(val context: Context) {
     fun getNotes(callback: (notes: List<Note>) -> Unit) {
         ensureBackgroundThread {
-            // make sure the initial note has enough time to be precreated
-            if (context.config.appRunCount <= 1) {
-                context.notesDB.getNotes()
-                Thread.sleep(200)
-            }
-
             val notes = context.notesDB.getNotes().toMutableList()
             val notesToDelete = mutableListOf<Note>()
             notes.forEach {
@@ -36,15 +29,17 @@ class NotesHelper(val context: Context) {
                 }
             }
 
-            notes.removeAll(notesToDelete)
-
-            if (notes.isEmpty()) {
-                val generalNote = context.resources.getString(R.string.general_note)
-                val note = Note(null, generalNote, "", NoteType.TYPE_TEXT, "", PROTECTION_NONE, "")
-                val insertedId = context.notesDB.insertOrUpdate(note)
-                note.id = insertedId
-                notes.add(note)
+            // the empty "General note" Fossify created at the first start and never let delete; the list can be empty
+            val generalNote = context.resources.getString(R.string.general_note)
+            notes.filter {
+                it.title == generalNote && it.value.isEmpty() && it.path.isEmpty() && it.type == NoteType.TYPE_TEXT &&
+                    it.protectionType == PROTECTION_NONE
+            }.forEach {
+                context.notesDB.deleteNote(it)
+                notesToDelete.add(it)
             }
+
+            notes.removeAll(notesToDelete)
 
             Handler(Looper.getMainLooper()).post {
                 callback(notes)

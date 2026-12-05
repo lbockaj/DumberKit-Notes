@@ -5,7 +5,6 @@
     <string name="new_note">Yeni qeyd əlavə et</string>
     <string name="no_title">Qeydi adlandırın</string>
     <string name="title_taken">Bu başlıqda qeyd artıq mövcuddur</string>
-    <string name="open_note">Qeydi aç</string>
     <string name="delete_note">Qeydi sil</string>
     <string name="delete_note_prompt_message">\"%s\" qeydini silmək istədiyinizə əminsiniz\?</string>
     <string name="pick_a_note">Qeyd götür</string>
@@ -40,5 +39,4 @@
     <string name="autosave_notes">Qeydləri avtomatik saxla</string>
     <string name="enable_line_wrap">Cız sarğısını göstər</string>
     <string name="import_folder">Qovluq daxil et</string>
-    <string name="widget_config">Fossify Qeydləri istifadə etdiyiniz üçün təşəkkür edirik!\nFossify-dan olan digər tətbiqlər üçün, fossify.org saytına daxil olun.</string>
 </resources>

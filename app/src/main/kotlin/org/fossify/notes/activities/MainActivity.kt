@@ -54,7 +54,6 @@ import org.fossify.commons.extensions.baseConfig
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
-import org.fossify.commons.extensions.checkWhatsNew
 import org.fossify.commons.extensions.clearBackgroundSpans
 import org.fossify.commons.extensions.convertToBitmap
 import org.fossify.commons.extensions.deleteFile
@@ -100,7 +99,6 @@ import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.helpers.isQPlus
 import org.fossify.commons.models.FileDirItem
 import org.fossify.commons.models.RadioItem
-import org.fossify.commons.models.Release
 import org.fossify.commons.views.MyEditText
 import org.fossify.notes.BuildConfig
 import org.fossify.notes.R
@@ -118,7 +116,6 @@ import org.fossify.notes.dialogs.ExportFileDialog
 import org.fossify.notes.dialogs.ImportFolderDialog
 import org.fossify.notes.dialogs.NewNoteDialog
 import org.fossify.notes.dialogs.OpenFileDialog
-import org.fossify.notes.dialogs.OpenNoteDialog
 import org.fossify.notes.dialogs.RenameNoteDialog
 import org.fossify.notes.dialogs.SortChecklistDialog
 import org.fossify.notes.extensions.checklistToPlainText
@@ -132,6 +129,7 @@ import org.fossify.notes.helpers.MIME_TEXT_PLAIN
 import org.fossify.notes.helpers.MyMovementMethod
 import org.fossify.notes.helpers.NEW_CHECKLIST
 import org.fossify.notes.helpers.NEW_TEXT_NOTE
+import org.fossify.notes.helpers.DpadLists
 import org.fossify.notes.helpers.NotesHelper
 import org.fossify.notes.helpers.OPEN_NOTE_ID
 import org.fossify.notes.helpers.SHORTCUT_NEW_CHECKLIST
@@ -199,9 +197,11 @@ class MainActivity : SimpleActivity() {
 
         setupEdgeToEdge(
             padTopSystem = listOf(binding.mainTopBar),
-            padBottomImeAndSystem = listOf(binding.viewPager, binding.dpadNotesList)
+            // the open note together with its bottom bar, the bar stays above the keyboard's strip
+            padBottomImeAndSystem = listOf(binding.mainLinearLayout, binding.dpadNotesList)
         )
         setupDpadToolbar()
+        setupTypingBar()
         binding.dpadNotesList.adapter = ConcatAdapter(addRowAdapter, notesListAdapter)
         keepFocusInList()
         focusListAtStart()
@@ -218,7 +218,6 @@ class MainActivity : SimpleActivity() {
         }
         (binding.pagerTabStrip.layoutParams as ViewPager.LayoutParams).isDecor = true
 
-        checkWhatsNewDialog()
         checkIntents(intent)
 
         storeStateVariables()
@@ -271,23 +270,22 @@ class MainActivity : SimpleActivity() {
         if (isNoteOpen && ::mCurrentNote.isInitialized) {
             binding.dpadTitle.text = mCurrentNote.title
         }
-        val multipleNotesExist = mNotes.size > 1
+        val isTextNote = ::mCurrentNote.isInitialized && mCurrentNote.type == NoteType.TYPE_TEXT
         val isCurrentItemChecklist = isCurrentItemChecklist()
-        val isDefaultEmptyNote = isDefaultEmptyNote()
 
         binding.mainToolbar.menu.apply {
             findItem(R.id.undo).apply {
-                isVisible = showUndoButton && mCurrentNote.type == NoteType.TYPE_TEXT
+                isVisible = showUndoButton && isTextNote
                 icon?.alpha = if (isEnabled) 255 else 127
             }
 
             findItem(R.id.redo).apply {
-                isVisible = showRedoButton && mCurrentNote.type == NoteType.TYPE_TEXT
+                isVisible = showRedoButton && isTextNote
                 icon?.alpha = if (isEnabled) 255 else 127
             }
 
-            findItem(R.id.rename_note).isVisible = multipleNotesExist
-            findItem(R.id.open_note).isVisible = multipleNotesExist
+            // any note can be renamed and deleted, also the last one: the list can be empty
+            findItem(R.id.rename_note).isVisible = mNotes.isNotEmpty()
             findItem(R.id.open_search).isVisible = !isCurrentItemChecklist
             findItem(R.id.remove_done_items).isVisible = isCurrentItemChecklist
             findItem(R.id.uncheck_all_items).isVisible = isCurrentItemChecklist
@@ -299,7 +297,7 @@ class MainActivity : SimpleActivity() {
                 mNotes.isNotEmpty() && (::mCurrentNote.isInitialized && mCurrentNote.isLocked())
             findItem(R.id.more_apps_from_us).isVisible =
                 resources.getBoolean(org.fossify.commons.R.bool.is_google_play_build)
-            findItem(R.id.delete_note).isVisible = !isDefaultEmptyNote || mNotes.size > 1
+            findItem(R.id.delete_note).isVisible = mNotes.isNotEmpty()
 
             saveNoteButton = findItem(R.id.save_note)
             saveNoteButton!!.isVisible =
@@ -324,11 +322,9 @@ class MainActivity : SimpleActivity() {
                 R.id.dpad_done -> stopTyping()
                 R.id.dpad_new_note -> showNewNoteTypes()
                 R.id.open_search -> fragment?.handleUnlocking { openSearch() }
-                R.id.open_note -> displayOpenNoteDialog()
                 R.id.save_note -> fragment?.handleUnlocking { saveNote() }
                 R.id.undo -> undo()
                 R.id.redo -> redo()
-                R.id.new_note -> displayNewNoteDialog()
                 R.id.rename_note -> fragment?.handleUnlocking { displayRenameDialog() }
                 R.id.share -> fragment?.handleUnlocking { shareText() }
                 R.id.cab_create_shortcut -> createShortcut()
@@ -447,16 +443,6 @@ class MainActivity : SimpleActivity() {
     private fun isCurrentItemChecklist(): Boolean {
         return if (::mCurrentNote.isInitialized) {
             mCurrentNote.type == NoteType.TYPE_CHECKLIST
-        } else {
-            false
-        }
-    }
-
-    private fun isDefaultEmptyNote(): Boolean {
-        return if (::mCurrentNote.isInitialized) {
-            (mCurrentNote.title == getString(R.string.general_note) &&
-                getCurrentNoteText().isNullOrEmpty() &&
-                mCurrentNote.value.isEmpty())
         } else {
             false
         }
@@ -604,9 +590,20 @@ class MainActivity : SimpleActivity() {
                 .forEach(::removeProtection)
 
             mNotes = notes
+            mAdapter = NotesPagerAdapter(supportFragmentManager, mNotes, this)
+            if (notes.isEmpty()) {
+                // no notes (the last one was deleted): only the list with "+ New note"
+                binding.viewPager.adapter = mAdapter
+                refreshMenuItems()
+                refreshNoteList()
+                if (isNoteOpen) {
+                    showList()
+                }
+                return@getNotes
+            }
+
             mCurrentNote = mNotes[0]
             wasNoteTextEmpty = mCurrentNote.value.isEmpty()
-            mAdapter = NotesPagerAdapter(supportFragmentManager, mNotes, this)
             binding.viewPager.apply {
                 adapter = mAdapter
                 currentItem = getWantedNoteIndex(wantedNoteId)
@@ -1351,6 +1348,11 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun saveCurrentNote(force: Boolean, callback: ((note: Note) -> Unit)? = null) {
+        // no notes (the list can be empty): nothing to save
+        if (mNotes.isEmpty() || !::mCurrentNote.isInitialized) {
+            return
+        }
+
         getPagerAdapter().saveCurrentNote(binding.viewPager.currentItem, force, callback)
         if (mCurrentNote.type == NoteType.TYPE_CHECKLIST) {
             mCurrentNote.value = getPagerAdapter()
@@ -1401,44 +1403,32 @@ class MainActivity : SimpleActivity() {
 
             notesDB.deleteNote(note)
 
-            refreshNotes(noteToRefresh, deleteFile)
-        }
-    }
-
-    private fun refreshNotes(note: Note?, deleteFile: Boolean) {
-        NotesHelper(this).getNotes {
-            mNotes = it
-            val currentNote = note ?: mNotes[0]
-            val noteId = currentNote.id
-            updateSelectedNote(noteId!!)
-
-            initViewPager()
-
+            // the deleted note's own file (Fossify deleted the file of the note shown next instead)
             if (deleteFile) {
-                deleteFile(FileDirItem(currentNote.path, currentNote.title)) {
-                    if (!it) {
-                        toast(org.fossify.commons.R.string.unknown_error_occurred)
+                runOnUiThread {
+                    deleteFile(FileDirItem(note.path, note.title)) {
+                        if (!it) {
+                            toast(org.fossify.commons.R.string.unknown_error_occurred)
+                        }
                     }
                 }
             }
 
-            if (it.size == 1 && config.showNotePicker) {
-                config.showNotePicker = false
-            }
+            refreshNotes(noteToRefresh)
+        }
+    }
+
+    private fun refreshNotes(note: Note?) {
+        NotesHelper(this).getNotes {
+            mNotes = it
+            val currentNote = note ?: mNotes.firstOrNull()
+            currentNote?.id?.let { noteId -> updateSelectedNote(noteId) }
+
+            initViewPager()
 
             // a deleted open note: back to the list, on the next note
             if (isNoteOpen) {
                 showList()
-            }
-        }
-    }
-
-    private fun displayOpenNoteDialog() {
-        OpenNoteDialog(this) { noteId, newNote ->
-            if (newNote == null) {
-                updateSelectedNote(noteId)
-            } else {
-                addNewNote(newNote)
             }
         }
     }
@@ -1528,8 +1518,11 @@ class MainActivity : SimpleActivity() {
                 if (success) {
                     mCurrentNote.protectionHash = hash
                     mCurrentNote.protectionType = type
+                    getCurrentFragment()?.setProtection(hash, type)
                     NotesHelper(this).insertOrUpdateNote(mCurrentNote) {
                         refreshMenuItems()
+                        // the list hides the locked note's text and shows its lock
+                        refreshNoteList()
                     }
                 }
             }
@@ -1547,6 +1540,9 @@ class MainActivity : SimpleActivity() {
     private fun removeProtection(note: Note) {
         note.protectionHash = ""
         note.protectionType = PROTECTION_NONE
+        if (note == mCurrentNote) {
+            getCurrentFragment()?.setProtection("", PROTECTION_NONE)
+        }
         NotesHelper(this).insertOrUpdateNote(note) {
             if (note == mCurrentNote) {
                 getCurrentFragment()?.apply {
@@ -1554,6 +1550,7 @@ class MainActivity : SimpleActivity() {
                     checkLockState()
                 }
                 refreshMenuItems()
+                refreshNoteList()
             }
         }
     }
@@ -1589,12 +1586,6 @@ class MainActivity : SimpleActivity() {
             if (shouldRecreateMenu) {
                 refreshMenuItems()
             }
-        }
-    }
-
-    private fun checkWhatsNewDialog() {
-        arrayListOf<Release>().apply {
-            checkWhatsNew(this, BuildConfig.VERSION_CODE)
         }
     }
 
@@ -1781,7 +1772,8 @@ class MainActivity : SimpleActivity() {
 
         val value = getCurrentNoteValue()
         val firstLine = if (note.type == NoteType.TYPE_TEXT) {
-            value.lines().firstOrNull { it.isNotBlank() }
+            // a list's bullet or number isn't part of the name
+            value.lines().map { DpadLists.withoutPrefix(it) }.firstOrNull { it.isNotBlank() }
         } else {
             value.parseChecklistItems()?.firstOrNull { it.title.isNotBlank() }?.title
         }?.trim()?.take(AUTO_TITLE_LENGTH)
@@ -1814,6 +1806,8 @@ class MainActivity : SimpleActivity() {
         currentTextFragment?.stopTyping()
         hideKeyboardKeepingFocus()
         binding.dpadTitle.setText(R.string.app_launcher_name)
+        binding.dpadTypingHint.beGone()
+        binding.dpadTypingBar.beGone()
         toolbarButtons.forEach { it.beVisible() }
         binding.dpadListHolder.beVisible()
         val id = mCurrentNote.id
@@ -1825,6 +1819,42 @@ class MainActivity : SimpleActivity() {
 
     private fun stopTyping() {
         currentTextFragment?.stopTyping()
+    }
+
+    /** The open note started or stopped typing: the bottom bar and the top bar's hint how to stop. */
+    fun onTypingChanged(isTyping: Boolean) {
+        binding.dpadTypingHint.setText(R.string.dpad_typing_hint)
+        binding.dpadTypingHint.beVisibleIf(isTyping && isNoteOpen)
+        binding.dpadTypingBar.beVisibleIf(isTyping && isNoteOpen)
+    }
+
+    private val typingBarButtons
+        get() = binding.run {
+            listOf(dpadTypingSave, dpadTypingBullets, dpadTypingNumbers, dpadTypingDateTime, dpadTypingUndo, dpadTypingMore)
+        }
+
+    private fun setupTypingBar() = binding.apply {
+        dpadTypingSave.setOnClickListener { stopTyping() }
+        dpadTypingBullets.setOnClickListener { currentTextFragment?.toggleBullet() }
+        dpadTypingNumbers.setOnClickListener { currentTextFragment?.toggleNumber() }
+        dpadTypingDateTime.setOnClickListener { currentTextFragment?.insertDateTime() }
+        // undo can be pressed again and again, the focus stays
+        dpadTypingUndo.setOnClickListener { undo() }
+        dpadTypingMore.setOnClickListener {
+            refreshMenuItems()
+            showNoteActionsMenu(dpadTypingMore)
+        }
+        typingBarButtons.forEach { button ->
+            button.applyDpadButtonFocusHighlight()
+            // the top bar names the selected button, the icons alone are small
+            button.setOnFocusChangeListener { view, hasFocus ->
+                if (hasFocus) {
+                    dpadTypingHint.text = view.contentDescription
+                } else {
+                    dpadTypingHint.setText(R.string.dpad_typing_hint)
+                }
+            }
+        }
     }
 
     /** Held OK (on a note, a task): its actions are shown when OK is released, see dispatchKeyEvent. */
@@ -1845,19 +1875,24 @@ class MainActivity : SimpleActivity() {
         updateSelectedNote(note.id!!)
         whenCurrentNoteLoaded {
             refreshMenuItems()
-            dpadPopupMenu(anchor).apply {
-                val actions = listOf(
-                    R.id.rename_note, R.id.share, R.id.cab_create_shortcut,
-                    if (mCurrentNote.isLocked()) R.id.unlock_note else R.id.lock_note,
-                    R.id.export_as_file, R.id.print, R.id.delete_note
-                )
-                val source = binding.mainToolbar.menu
-                actions.forEachIndexed { order, id ->
-                    source.findItem(id)?.let { menu.add(0, id, order, it.title) }
-                }
-                setOnMenuItemClickListener { onNoteMenuItem(it.itemId) }
-                show()
+            showNoteActionsMenu(anchor)
+        }
+    }
+
+    /** The current note's actions as a popup: from the list (held OK) and from ⋮ in the bottom bar while typing. */
+    private fun showNoteActionsMenu(anchor: View) {
+        dpadPopupMenu(anchor).apply {
+            val actions = listOf(
+                R.id.rename_note, R.id.share, R.id.cab_create_shortcut,
+                if (mCurrentNote.isLocked()) R.id.unlock_note else R.id.lock_note,
+                R.id.export_as_file, R.id.print, R.id.delete_note
+            )
+            val source = binding.mainToolbar.menu
+            actions.forEachIndexed { order, id ->
+                source.findItem(id)?.let { menu.add(0, id, order, it.title) }
             }
+            setOnMenuItemClickListener { onNoteMenuItem(it.itemId) }
+            show()
         }
     }
 
@@ -1905,6 +1940,10 @@ class MainActivity : SimpleActivity() {
         binding.root.setBackgroundColor(backgroundColor)
         binding.mainTopBar.setBackgroundColor(backgroundColor)
         binding.dpadTitle.setTextColor(textColor)
+        binding.dpadTypingHint.setTextColor(textColor)
+        binding.dpadTypingBar.setBackgroundColor(backgroundColor)
+        binding.dpadTypingBarDivider.setBackgroundColor(textColor.adjustAlpha(0.2f))
+        typingBarButtons.forEach { it.applyColorFilter(textColor) }
         binding.dpadSearchInput.setTextColor(textColor)
         binding.dpadSearchInput.setHintTextColor(textColor.adjustAlpha(0.5f))
         binding.dpadNoResults.setTextColor(textColor)
@@ -1930,7 +1969,7 @@ class MainActivity : SimpleActivity() {
     /** The open note's Menu: Fossify's toolbar items for it, "Done" first while typing. */
     private fun showOpenNoteMenu() {
         val hidden = setOf(
-            R.id.open_note, R.id.new_note, R.id.save_note, R.id.more_apps_from_us, R.id.settings,
+            R.id.save_note, R.id.more_apps_from_us, R.id.settings,
             R.id.about, R.id.open_file, R.id.import_folder
         )
         dpadPopupMenu(binding.dpadTitle).apply {
@@ -2247,15 +2286,22 @@ class MainActivity : SimpleActivity() {
                 return stepInList(checklist, direction)
             }
 
-            // ↓ at the end of the text stops typing
+            // ↓ on the last line of the text goes to the bottom bar (save, lists, the note's actions)
             if (event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN && event.action == KeyEvent.ACTION_DOWN &&
-                textFragment?.isTyping == true && focused == currentNotesView()
+                textFragment?.isTyping == true && focused == currentNotesView() && textFragment.isCursorOnLastLine()
             ) {
-                val editText = focused as EditText
-                if (editText.selectionEnd == editText.length()) {
-                    textFragment.stopTyping()
-                    return true
+                binding.dpadTypingSave.requestFocus()
+                return true
+            }
+
+            // in the bottom bar: ↑ back to the text, ↓ stays
+            if (focused != null && focused.parent == binding.dpadTypingButtons &&
+                (event.keyCode == KeyEvent.KEYCODE_DPAD_UP || event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN)
+            ) {
+                if (event.action == KeyEvent.ACTION_DOWN && event.keyCode == KeyEvent.KEYCODE_DPAD_UP) {
+                    textFragment?.focusTyping()
                 }
+                return true
             }
 
             // Back that reaches the app while typing (the keyboard had nothing to delete) only stops typing

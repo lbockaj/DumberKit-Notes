@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_launcher_name">노트</string>
-    <string name="widget_config">Fossify 노트를 사용해 주셔서 감사합니다.\nFossify의 더 많은 앱들을 보려면, fossify.org를 방문해주세요.</string>
     <string name="cannot_share_empty_text">빈 텍스트는 공유할 수 없습니다</string>
     <string name="new_note">새 노트 추가</string>
     <string name="no_title">노트의 이름을 정해주세요</string>
     <string name="title_taken">해당 이름을 가진 노트가 이미 존재합니다</string>
-    <string name="open_note">노트 열기</string>
     <string name="delete_note">노트 삭제</string>
     <string name="delete_note_prompt_message">노트 \"%s\"를 정말로 삭제할까요?</string>
     <string name="pick_a_note">노트 고르기</string>
@@ -15,8 +13,6 @@
     <string name="create_new_note">새 노트 만들기</string>
     <string name="add_to_note">노트에 추가</string>
     <string name="unsaved_changes_warning">저장되지 않은 변경 사항이 있습니다. 어떻게 하시겠습니까?</string>
-    <string name="note_shown_widget">위젯에 보여지는 노트:</string>
-    <string name="show_note_title">노트 제목 보이기</string>
     <string name="new_note_type">새로운 노트의 유형:</string>
     <string name="text_note">텍스트 노트</string>
     <string name="lock_note">노트 잠금</string>
@@ -39,7 +35,6 @@
     <string name="note_saved_successfully">노트 \"%s\" 저장 완료</string>
     <string name="note_exported_successfully">노트 \"%s\" 내보내기 완료</string>
     <string name="only_export_file_content">현재 파일 내용만 내보내기\n(노트를 수정해도 파일에는 반영되지 않습니다)</string>
-    <string name="this_note_is_linked">이 노트는 로컬 파일과 연결되어 있습니다.</string>
     <string name="display_success_message">저장 완료 알림 표시</string>
     <string name="links_and_emails_clickable">링크 및 이메일 클릭 허용</string>
     <string name="place_cursor_end">커서를 노트 끝에 배치</string>
@@ -62,11 +57,8 @@
     <string name="checklist">체크리스트</string>
     <string name="checklists">체크리스트</string>
     <string name="add_new_checklist_item">새 체크리스트 항목 추가</string>
-    <string name="add_new_checklist_items">새 체크리스트 항목 추가</string>
-    <string name="checklist_is_empty">체크리스트가 비어 있습니다</string>
     <string name="delete_checked_items">체크된 항목 삭제</string>
     <string name="uncheck_all_items">전체 체크 해제</string>
-    <string name="add_to_the_top">상단에 추가</string>
     <string name="use_for_this_checklist">이 체크리스트에서만 사용</string>
     <plurals name="num_checked_items">
         <item quantity="other">체크된 항목 %d개</item>
@@ -75,6 +67,4 @@
     <string name="export_notes">노트 내보내기</string>
     <string name="import_notes">노트 가져오기</string>
     <string name="import_notes_pro">노트 가져오기 (Pro)</string>
-    <string name="faq_1_title">위젯 색상은 어떻게 변경하나요?</string>
-    <string name="faq_1_text">활성화된 위젯이 하나뿐인 경우, 위젯을 다시 만들거나 앱 설정 내 버튼을 사용하여 스타일을 변경할 수 있습니다. 하지만 위젯이 여러 개인 경우 앱 설정 버튼은 비활성화됩니다. 각 위젯마다 개별적인 색상 설정이 가능하므로, 색상을 변경하려는 위젯을 삭제하고 다시 생성해 주세요.</string>
 </resources>

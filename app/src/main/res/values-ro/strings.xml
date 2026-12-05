@@ -5,7 +5,6 @@
     <string name="new_note">Adăugați o nouă notă</string>
     <string name="no_title">Vă rugăm să denumiți notița dumneavoastră</string>
     <string name="title_taken">O notiță cu acest titlu există deja</string>
-    <string name="open_note">Deschideţi notița</string>
     <string name="delete_note">Ștergeți notița</string>
     <string name="delete_note_prompt_message">Sunteți sigur că doriți să ștergeți notița \"%s\"\?</string>
     <string name="pick_a_note">Alegeți o notiță</string>
@@ -14,8 +13,6 @@
     <string name="create_new_note">Creați o nouă notiță</string>
     <string name="add_to_note">Adăugați la notiță</string>
     <string name="unsaved_changes_warning">Aveți unele modificări nesalvate. Ce doriți să faceți cu ele\?</string>
-    <string name="note_shown_widget">Notiță afișată în widget:</string>
-    <string name="show_note_title">Arată titlul notiței</string>
     <string name="new_note_type">Un nou tip de notiță:</string>
     <string name="text_note">Notiță text</string>
     <string name="lock_note">Blocaţi notița</string>
@@ -58,20 +55,13 @@
     <string name="checklist">Listă de verificare</string>
     <string name="checklists">Liste de verificare</string>
     <string name="add_new_checklist_item">Adăugați un nou element în lista de verificare</string>
-    <string name="add_new_checklist_items">Adăugați noi elemente în lista de verificare</string>
-    <string name="checklist_is_empty">Lista de verificare este goală</string>
     <string name="delete_checked_items">Elimină elementele realizate</string>
     <string name="import_folder">Importare dosar</string>
     <string name="export_notes">Exportați toate notițele</string>
     <string name="import_notes">Importaţi notițele</string>
     <string name="import_notes_pro">Importaţi note (Pro)</string>
-    <string name="faq_1_title">Cum pot schimba culoarea widget-urilor\?</string>
-    <string name="faq_1_text">În cazul în care aveți doar un singur widget activ, îl puteți fie recrea, fie puteți utiliza butonul din setările aplicației pentru a-l personaliza. În cazul în care aveți mai multe widgeturi active, butonul din setările aplicației nu va fi disponibil. Deoarece aplicația acceptă personalizarea culorilor pentru fiecare widget în parte, va trebui să recreați widgetul pe care doriți să îl personalizați.</string>
     <string name="unlock_notes">Deblochează notițele</string>
-    <string name="add_to_the_top">Adaugă la începutul listei</string>
     <string name="found_locked_notes_info">Următoarele notițe sunt blocate. Le poți debloca una câte una sau poți sări peste a le exporta.</string>
-    <string name="widget_config">Vă mulțumim pentru că folosiți Fossify Notes.
-\nPentru mai multe aplicații de la Fossify, vă rugăm vizitați fossify.org.</string>
     <string name="cannot_load_over_internet">Aplicația nu poate incârca fișiere pe internet.</string>
     <plurals name="num_checked_items">
         <item quantity="one">%d element bifat</item>
@@ -79,5 +69,4 @@
         <item quantity="other">%d elemente bifate</item>
     </plurals>
     <string name="password_protect_note_deletion">Protejează prin parolă ștergerea notițelor</string>
-    <string name="this_note_is_linked">Această notiță este legată de un fișier local.</string>
 </resources>

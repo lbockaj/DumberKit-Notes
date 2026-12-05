@@ -5,7 +5,6 @@
     <string name="new_note">افزودن یادداشت جدید</string>
     <string name="no_title">لطفا نام یادداشت خود را بنویسید</string>
     <string name="title_taken">یک یادداشت با این عنوان هم‌اکنون وجود دارد</string>
-    <string name="open_note">بازکردن یادداشت</string>
     <string name="delete_note">حذف یادداشت</string>
     <string name="delete_note_prompt_message">آیا از حذف یادداشت \"%s\" مطمئنید؟</string>
     <string name="pick_a_note">گزینش یک یادداشت</string>
@@ -14,8 +13,6 @@
     <string name="create_new_note">ایجاد یک یادداشت جدید</string>
     <string name="add_to_note">افزودن به یادداشت</string>
     <string name="unsaved_changes_warning">شما مقداری تغییرات ذخیره نشده دارید. می‌خواهید با آنها چکار کنید؟</string>
-    <string name="note_shown_widget">یادداشتی که در ابزارک نمایش داده می‌شود:</string>
-    <string name="show_note_title">نمایش عنوان یادداشت</string>
     <string name="new_note_type">نوع یادداشت جدید:</string>
     <string name="text_note">یادداشت متنی</string>
     <string name="lock_note">قفل کردن یادداشت</string>
@@ -54,10 +51,6 @@
     <string name="move_done_checklist_items">جابه‌جایی موارد انجام شده فهرست نشان‌دار به پایین</string>
     <string name="checklist">فهرست نشان‌دار</string>
     <string name="add_new_checklist_item">افزودن یک مورد به فهرست نشان‌دار</string>
-    <string name="add_new_checklist_items">افزودن موارد به فهرست نشان‌دار</string>
-    <string name="checklist_is_empty">فهرست نشان‌دار خالی است</string>
     <string name="delete_checked_items">پاک کردن موارد انجام شده</string>
     <string name="import_folder">درون‌ریزی پوشه</string>
-    <string name="faq_1_title">چگونه میتوانم رنگ ابزارک‌ها را تغییر دهم؟</string>
-    <string name="faq_1_text">در این مثال شما فقط یک ابزارک فعال دارید، شما همچنین می‌توانید آن را دوباره بسازید، یا از دکمه درون تنظیمات آن را سفارشی‌سازی کنید. اگر شما چندین ابزارک فعال دارید، دکمه درون تنظیمات در دسترس نخواهد بود. همچنان برنامه از سفارشی‌سازی رنگ برای هر ابزارک پشتیبانی میکند، شما خواهید توانست با ساخت دوبارهٔ ابزارک آن را سفارشی‌سازی کنید.</string>
 </resources>

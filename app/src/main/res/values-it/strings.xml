@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_launcher_name">Note</string>
-    <string name="widget_config">Grazie per aver utilizzato Note Fossify.
-\nPer ulteriori applicazioni da Fossify, si prega di visitare fossify.org.</string>
     <string name="cannot_share_empty_text">Impossibile condividere un testo vuoto</string>
     <string name="new_note">Aggiungi una nuova nota</string>
     <string name="no_title">Inserisci il nome della nota</string>
     <string name="title_taken">Una nota con lo stesso titolo è già esistente</string>
-    <string name="open_note">Apri nota</string>
     <string name="delete_note">Elimina nota</string>
     <string name="delete_note_prompt_message">Sei sicuro/a di voler eliminare la nota «%s»\?</string>
     <string name="pick_a_note">Scegli una nota</string>
@@ -16,8 +13,6 @@
     <string name="create_new_note">Crea una nuova nota</string>
     <string name="add_to_note">Aggiunta alla nota</string>
     <string name="unsaved_changes_warning">Ci sono delle modifiche non salvate. Cosa fare\?</string>
-    <string name="note_shown_widget">Nota mostrata nel widget:</string>
-    <string name="show_note_title">Mostra il titolo della nota</string>
     <string name="new_note_type">Nuovo tipo di nota:</string>
     <string name="text_note">Nota di testo</string>
     <string name="unlock_note">Sblocca la nota</string>
@@ -62,19 +57,13 @@
     <string name="checklist">Scaletta</string>
     <string name="checklists">Liste di controllo</string>
     <string name="add_new_checklist_item">Aggiungi un nuovo elemento</string>
-    <string name="add_new_checklist_items">Aggiungi nuovi elementi</string>
-    <string name="checklist_is_empty">La scaletta è vuota</string>
     <string name="delete_checked_items">Rimuovi gli elementi finiti</string>
     <string name="import_folder">Importa cartella</string>
     <string name="export_notes">Esporta note</string>
     <string name="import_notes">Importa note</string>
     <string name="import_notes_pro">Importa note (Pro)</string>
-    <string name="faq_1_title">Come posso cambiare il colore dei widget\?</string>
-    <string name="faq_1_text">Se hai un solo widget attivo, puoi ricrearlo oppure usare il pulsante nelle impostazioni dell\'app per personalizzaro. Se hai più di un widget, il pulsante nelle impostazioni dell\'app non sarà disponibile. Dato che l\'app supporta la personalizzazione dei colori per ogni widget, dovrai ricreare il widget che vuoi personalizzare.</string>
     <string name="lock_note">Blocca nota</string>
-    <string name="add_to_the_top">Aggiungi in cima</string>
     <string name="password_protect_note_deletion">Proteggi con password l\'eliminazione delle note</string>
-    <string name="this_note_is_linked">Questa nota è collegata a un file locale.</string>
     <string name="allow_alarm_automatic_backups">Per eseguire il backup automatico delle note, concedi all\'app l\'autorizzazione a programmare sveglie precise.</string>
     <plurals name="num_checked_items">
         <item quantity="one">%d elemento spuntato</item>

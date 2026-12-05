@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_launcher_name">Notatki</string>
-    <string name="widget_config">Dziękujemy za korzystanie z aplikacji Fossify Notes.
-\nWięcej aplikacji od Fossify można znaleźć na fossify.org.</string>
     <string name="cannot_share_empty_text">Nie można udostępnić pustego tekstu</string>
     <string name="new_note">Dodaj nową notatkę</string>
     <string name="no_title">Nazwij swoją notatkę</string>
     <string name="title_taken">Notatka o tym tytule już istnieje</string>
-    <string name="open_note">Otwórz notatkę</string>
     <string name="delete_note">Usuń notatkę</string>
     <string name="delete_note_prompt_message">Czy usunąć notatkę „%s”\?</string>
     <string name="pick_a_note">Wybierz notatkę</string>
@@ -16,8 +13,6 @@
     <string name="create_new_note">Utwórz nową notatkę</string>
     <string name="add_to_note">Dodaj do notatki</string>
     <string name="unsaved_changes_warning">Masz niezapisane zmiany. Co chcesz z nimi zrobić\?</string>
-    <string name="note_shown_widget">Notatka wyświetlana w widżecie:</string>
-    <string name="show_note_title">Pokazuj tytuł notatki</string>
     <string name="new_note_type">Typ nowej notatki:</string>
     <string name="text_note">Notatka tekstowa</string>
     <string name="lock_note">Zablokuj notatkę</string>
@@ -63,10 +58,7 @@
     <string name="checklist">Lista kontrolna</string>
     <string name="checklists">Listy kontrolne</string>
     <string name="add_new_checklist_item">Dodaj nowy element listy kontrolnej</string>
-    <string name="add_new_checklist_items">Dodaj nowe elementy listy kontrolnej</string>
-    <string name="checklist_is_empty">Lista kontrolna jest pusta</string>
     <string name="delete_checked_items">Usuń odhaczone elementy</string>
-    <string name="add_to_the_top">Dodaj na górze</string>
     <string name="use_for_this_checklist">Tylko w tej liście kontrolnej</string>
     <plurals name="num_checked_items">
         <item quantity="one">%d odhaczony element</item>
@@ -78,10 +70,7 @@
     <string name="export_notes">Eksportuj notatki</string>
     <string name="import_notes">Importuj notatki</string>
     <string name="import_notes_pro">Importuj notatki (Pro)</string>
-    <string name="faq_1_title">Jak mogę zmienić kolor widżetów\?</string>
-    <string name="faq_1_text">Jeśli masz tylko 1 aktywny widżet, możesz go odtworzyć lub użyć przycisku w ustawieniach aplikacji, aby go dostosować. Jeśli masz wiele aktywnych widżetów, przycisk w ustawieniach aplikacji nie będzie dostępny. Ponieważ aplikacja obsługuje dostosowywanie kolorów dla poszczególnych widżetów, konieczne będzie ponowne utworzenie widżetu, którego chcesz dostosować.</string>
     <string name="password_protect_note_deletion">Chroń hasłem usuwanie notatek</string>
-    <string name="this_note_is_linked">Ta notatka jest połączona z plikiem lokalnym</string>
     <string name="allow_alarm_automatic_backups">Aby automatycznie tworzyć kopie zapasowe notatek, przyznaj aplikacji uprawnienie do planowania dokładnych alarmów.</string>
     <string name="uncheck_all_items">Przywróć odhaczone elementy</string>
 </resources>

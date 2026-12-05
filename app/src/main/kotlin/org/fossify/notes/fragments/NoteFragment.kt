@@ -19,6 +19,12 @@ abstract class NoteFragment : Fragment() {
     var shouldShowLockedContent = false
     val isNoteLoaded get() = note != null
 
+    /** The note was locked or unlocked from the menu: its copy here is saved with the text, it mustn't undo that. */
+    fun setProtection(hash: String, type: Int) {
+        note?.protectionHash = hash
+        note?.protectionType = type
+    }
+
     protected fun setupLockedViews(binding: CommonNoteBinding, note: Note) {
         binding.apply {
             noteLockedLayout.beVisibleIf(note.isLocked() && !shouldShowLockedContent)

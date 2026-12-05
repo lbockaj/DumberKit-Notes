@@ -5,7 +5,6 @@
     <string name="new_note">Додајте нову белешку</string>
     <string name="no_title">Молимо да наведете своју белешку</string>
     <string name="title_taken">Белешка са тим насловом већ постоји</string>
-    <string name="open_note">Отвори белешку</string>
     <string name="delete_note">Избриши белешку</string>
     <string name="delete_note_prompt_message">Да ли сте сигурни да желите да избришете белешку \"%s\"\?</string>
     <string name="pick_a_note">Изаберите белешку</string>
@@ -14,8 +13,6 @@
     <string name="create_new_note">Направите нову белешку</string>
     <string name="add_to_note">Додај напомену</string>
     <string name="unsaved_changes_warning">Имате неке несачуване промене. Шта желиш да урадиш са њима\?</string>
-    <string name="note_shown_widget">Напомена приказана у виџету:</string>
-    <string name="show_note_title">Прикажи наслов белешке</string>
     <string name="new_note_type">Нова врста белешке:</string>
     <string name="text_note">Текст напомене</string>
     <string name="lock_note">Закључај белешку</string>
@@ -55,18 +52,13 @@
     <string name="checklist">Контролна листа</string>
     <string name="checklists">Контролне листе</string>
     <string name="add_new_checklist_item">Додајте нову ставку контролне листе</string>
-    <string name="add_new_checklist_items">Додајте нове ставке контролне листе</string>
-    <string name="checklist_is_empty">Контролна листа је празна</string>
     <string name="delete_checked_items">Уклоните готове ставке</string>
     <string name="import_folder">Увоз фолдера</string>
     <string name="export_notes">Извези све белешке</string>
     <string name="import_notes">Увезите белешке</string>
     <string name="import_notes_pro">Увезите белешке (Про)</string>
-    <string name="faq_1_title">Како могу да променим боју виџета\?</string>
-    <string name="faq_1_text">У случају да имате само 1 активан виџет, можете га поново креирати или користити дугме у подешавањима апликације да бисте га прилагодили. Ако имате више активних виџета, дугме у подешавањима апликације неће бити доступно. Пошто апликација подржава прилагођавање боја по виџету, мораћете поново да креирате виџет који желите да прилагодите.</string>
     <string name="allow_alarm_automatic_backups">Како би аутоматски направили резервну копију белешки, молимо вас да дозволите апликацији да заказује тачне аларме.</string>
     <string name="password_protect_note_deletion">Заштитите брисање белешки лозинком</string>
-    <string name="widget_config">Хвала Вам што користите Fossify Notes.\n За више апликација од Fossify-а, посетите fossify.org.</string>
     <string name="unlock_notes">Откључајте белешке</string>
     <string name="found_locked_notes_info">Следеће белешке су закључане. Можете их откључати једну по једну или прескочити њихово извозење.</string>
     <string name="cannot_load_over_internet">Апликација не може учитати фајлове преко интернета</string>
@@ -75,6 +67,4 @@
         <item quantity="few">%d Означене ставке</item>
         <item quantity="other">%d Означених ставки</item>
     </plurals>
-    <string name="this_note_is_linked">Ова белешка је повезана са локалним фајлом.</string>
-    <string name="add_to_the_top">Додајте на врх</string>
 </resources>

@@ -5,7 +5,6 @@
     <string name="new_note">Προσθήκη νέας σημείωσης</string>
     <string name="no_title">Δώστε όνομα στη σημείωσή σας</string>
     <string name="title_taken">Υπάρχει ήδη μια σημείωση με αυτόν τον τίτλο</string>
-    <string name="open_note">Άνοιγμα σημείωσης</string>
     <string name="delete_note">Διαγραφή σημείωσης</string>
     <string name="delete_note_prompt_message">Είστε βέβαιοι ότι θέλετε να διαγράψετε τη σημείωση \"%s\";</string>
     <string name="pick_a_note">Επιλέξτε σημείωση</string>
@@ -14,8 +13,6 @@
     <string name="create_new_note">Δημιουργία νέας σημείωσης</string>
     <string name="add_to_note">Προσθήκη στη σημείωση</string>
     <string name="unsaved_changes_warning">Έχετε ορισμένες μη αποθηκευμένες αλλαγές. Τι θέλετε να κάνετε με αυτές;</string>
-    <string name="note_shown_widget">Σημείωση που εμφανίζεται στο widget:</string>
-    <string name="show_note_title">Εμφάνιση τίτλου σημείωσης</string>
     <string name="new_note_type">Νέος τύπος σημείωσης:</string>
     <string name="text_note">Σημείωση κειμένου</string>
     <string name="lock_note">Κλείδωμα Σημείωσης</string>
@@ -61,17 +58,10 @@
     <string name="checklist">Λίστα ελέγχου</string>
     <string name="checklists">Λίστες ελέγχου</string>
     <string name="add_new_checklist_item">Προσθήκη νέου στοιχείου λίστας ελέγχου</string>
-    <string name="add_new_checklist_items">Προσθήκη νέων στοιχείων λίστας ελέγχου</string>
-    <string name="checklist_is_empty">Η λίστα ελέγχου είναι κενή</string>
     <string name="delete_checked_items">Κατάργηση ολοκληρωμένων στοιχείων</string>
-    <string name="add_to_the_top">Προσθήκη στην κορυφή</string>
     <string name="import_folder">Εισαγωγή φακέλου</string>
     <string name="export_notes">Εξαγωγή όλων των σημειώσεων</string>
     <string name="import_notes">Εισαγωγή σημειώσεων</string>
     <string name="import_notes_pro">Εισαγωγή σημειώσεων (Pro)</string>
-    <string name="faq_1_title">Πώς μπορώ να αλλάξω το χρώμα των γραφικών στοιχείων;</string>
-    <string name="faq_1_text">Σε περίπτωση που έχετε μόνο 1 ενεργό Γραφικό στοιχείο, μπορείτε να το δημιουργήσετε εκ νέου ή να χρησιμοποιήσετε το κουμπί στις ρυθμίσεις της εφαρμογής για να το προσαρμόσετε. Αν έχετε πολλά ενεργά , το κουμπί στις ρυθμίσεις της εφαρμογής δεν θα είναι διαθέσιμο. Καθώς η εφαρμογή υποστηρίζει προσαρμογή χρώματος ανά Γραφικό στοιχείο, θα πρέπει να το δημιουργήσετε ξανά αυτό που θέλετε να προσαρμόσετε.</string>
-    <string name="this_note_is_linked">Αυτή η σημείωση έχει συνδεθει με ένα τοπικό αρχείο.</string>
-    <string name="widget_config">Σας ευχαριστούμε που χρησιμοποιείτε το Fossify Notes.\nΓια περισσότερες εφαρμογές Fossify, παρακαλώ επισκεφτείτε το fossify.org.</string>
     <string name="allow_alarm_automatic_backups">Για να δημιουργήσετε αυτόματα αντίγραφα ασφαλείας των σημειώσεων σας, παρακαλώ δώστε άδεια στην εφαρμογή να επιτρέπεται η ρύθμιση ειδοποιήσεων.</string>
 </resources>

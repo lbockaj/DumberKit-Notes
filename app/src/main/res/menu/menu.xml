@@ -12,16 +12,6 @@
         android:title="@string/search"
         app:showAsAction="always" />
     <item
-        android:id="@+id/open_note"
-        android:icon="@drawable/ic_folder_open_vector"
-        android:title="@string/open_note"
-        app:showAsAction="always" />
-    <item
-        android:id="@+id/new_note"
-        android:icon="@drawable/ic_plus_vector"
-        android:title="@string/create_new_note"
-        app:showAsAction="always" />
-    <item
         android:id="@+id/undo"
         android:icon="@drawable/ic_undo_vector"
         android:title="@string/undo"

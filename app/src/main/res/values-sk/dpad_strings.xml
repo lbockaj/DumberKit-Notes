@@ -6,6 +6,13 @@
     <string name="dpad_jump_to_letter">Prejsť na písmeno</string>
     <string name="dpad_new_note">Nová poznámka</string>
     <string name="dpad_done">Hotovo</string>
+    <string name="dpad_typing_hint">Podržať Späť: hotovo</string>
+    <string name="dpad_save">Uložiť</string>
+    <string name="dpad_bullets">Odrážky</string>
+    <string name="dpad_numbers">Číslovanie</string>
+    <string name="dpad_date_time">Dátum a čas</string>
+    <string name="dpad_undo">Vrátiť zmenu</string>
+    <string name="dpad_note_actions">Akcie poznámky</string>
     <string name="dpad_add_items">Pridať položky</string>
     <string name="dpad_about_version">Verzia %s</string>
     <string name="dpad_about_shortcuts">Skratky klávesnice</string>
@@ -13,8 +20,9 @@
     <string name="dpad_about_license">Slobodný softvér s otvoreným kódom pod licenciou GNU General Public License v3.0. Bez reklám a sledovania.</string>
     <string name="dpad_about_description">Aplikácia na poznámky pre tlačidlové telefóny ako Qin F21, Dumber Mini alebo Doov R77 Pro. Textové poznámky a zoznamy položiek sa ovládajú smerovými klávesmi a klávesnicou, dotyková obrazovka nie je potrebná.</string>
     <string name="dpad_key_back">Späť</string>
+    <string name="dpad_key_back_hold">Podržať Späť</string>
     <string name="dpad_key_ok_hold">Podržať OK</string>
-    <string name="dpad_key_down_at_end">↓ na konci</string>
+    <string name="dpad_key_down_at_end">↓ na poslednom riadku</string>
     <string name="dpad_key_add_items">+ Pridať položky</string>
     <string name="dpad_about_main">Poznámky</string>
     <string name="dpad_key_main_up_down">Pohyb v zozname; nad prvou poznámkou: „+ Nová poznámka“, potom horná lišta (skok na písmeno, hľadanie, menu)</string>
@@ -26,6 +34,7 @@
     <string name="dpad_about_note">Textová poznámka</string>
     <string name="dpad_key_note_up_down">Rolovanie textu; pri písaní: pohyb kurzora</string>
     <string name="dpad_key_note_ok">Začať písať na konci textu; pri písaní: nový riadok</string>
+    <string name="dpad_key_note_bar">Pri písaní: lišta dole – uložiť, odrážky, číslovanie, dátum a čas, vrátiť zmenu, akcie poznámky; ↑ späť do textu</string>
     <string name="dpad_key_note_down">Ukončiť písanie</string>
     <string name="dpad_key_note_menu">Hotovo (pri písaní), premenovať, zdieľať, zamknúť, exportovať, vymazať…</string>
     <string name="dpad_key_note_back">Späť na poznámky, uloží sa samo</string>

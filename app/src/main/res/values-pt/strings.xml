@@ -5,7 +5,6 @@
     <string name="new_note">Adicionar uma nota</string>
     <string name="no_title">Introduza o nome da nota</string>
     <string name="title_taken">Já existe uma nota com este nome</string>
-    <string name="open_note">Abrir nota</string>
     <string name="delete_note">Eliminar nota</string>
     <string name="delete_note_prompt_message">Tem a certeza de que deseja eliminar a nota \"%s\"?</string>
     <string name="pick_a_note">Selecione uma nota</string>
@@ -14,8 +13,6 @@
     <string name="create_new_note">Criar uma nota</string>
     <string name="add_to_note">Adicionar a uma nota</string>
     <string name="unsaved_changes_warning">Existem alterações não guardadas. O que pretende fazer\?</string>
-    <string name="note_shown_widget">Nota mostrada no widget:</string>
-    <string name="show_note_title">Mostrar título da nota</string>
     <string name="new_note_type">Tipo da nova nota:</string>
     <string name="text_note">Nota de texto</string>
     <string name="lock_note">Bloquear nota</string>
@@ -60,18 +57,11 @@
     <string name="checklist">Lista de verificação</string>
     <string name="checklists">Listas de verificação</string>
     <string name="add_new_checklist_item">Adicionar item à lista de verificação</string>
-    <string name="add_new_checklist_items">Adicionar itens à lista de verificação</string>
-    <string name="checklist_is_empty">A lista está vazia</string>
     <string name="delete_checked_items">Eliminar itens marcados</string>
     <string name="import_folder">Importar pasta</string>
     <string name="export_notes">Exportar notas</string>
     <string name="import_notes">Importar notas</string>
     <string name="import_notes_pro">Importar notas (Pro)</string>
-    <string name="faq_1_title">Posso alterar a cor do widget\?</string>
-    <string name="faq_1_text">Se apenas tiver um widget ativo, pode recriar ou utilizar o botão nas definições para o personalizar. Se tiver vários widgets, este botão não estará disponível. Como cada um dos widgets pode ser personalizado, terá que os recriar sempre que os quiser personalizar.</string>
-    <string name="add_to_the_top">Adicionar ao topo</string>
-    <string name="widget_config">Obrigado por utilizar Fossify Notes.
-\nPara conhecer as outras aplicações Fossify, aceda a fossify.org.</string>
     <string name="password_protect_note_deletion">Proteger eliminação de notas com palavra-passe</string>
     <plurals name="num_checked_items">
         <item quantity="one">%d item assinalado</item>
@@ -79,7 +69,6 @@
         <item quantity="other">%d itens assinalados</item>
     </plurals>
     <string name="allow_alarm_automatic_backups">Para criar backups automaticamente, conceda a permissão necessária para criar agendamento de alarmes.</string>
-    <string name="this_note_is_linked">Esta nota está associada a um ficheiro local.</string>
     <string name="use_for_this_checklist">Utilizar apenas para esta lista</string>
     <string name="uncheck_all_items">Desmarcar todos os elementos</string>
 </resources>

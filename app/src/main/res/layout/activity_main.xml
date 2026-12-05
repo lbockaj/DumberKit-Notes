@@ -36,6 +36,20 @@
                 android:textSize="@dimen/dpad_title_text_size"
                 android:textStyle="bold" />
 
+            <!-- while typing: how to stop, Back only deletes in the phone's keyboard -->
+            <TextView
+                android:id="@+id/dpad_typing_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.6"
+                android:focusable="false"
+                android:maxLines="1"
+                android:paddingStart="@dimen/small_margin"
+                android:paddingEnd="@dimen/small_margin"
+                android:text="@string/dpad_typing_hint"
+                android:textSize="@dimen/smaller_text_size"
+                android:visibility="gone" />
+
             <ImageButton
                 android:id="@+id/dpad_letters"
                 style="@style/DpadToolbarButton"
@@ -132,7 +146,8 @@
             <org.fossify.notes.views.DpadViewPager
                 android:id="@+id/view_pager"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="0dp"
+                android:layout_weight="1">
 
                 <androidx.viewpager.widget.PagerTabStrip
                     android:id="@+id/pager_tab_strip"
@@ -143,6 +158,74 @@
                     android:visibility="gone" />
 
             </org.fossify.notes.views.DpadViewPager>
+
+            <!--
+                while typing a text note (↓ on the last line, ↑ back to the text): save, bullets, numbers, date and time,
+                undo and the note's actions; the top bar names the selected button
+            -->
+            <LinearLayout
+                android:id="@+id/dpad_typing_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <View
+                    android:id="@+id/dpad_typing_bar_divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp" />
+
+                <LinearLayout
+                    android:id="@+id/dpad_typing_buttons"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/dpad_toolbar_padding"
+                    android:paddingEnd="@dimen/dpad_toolbar_padding">
+
+                    <ImageButton
+                        android:id="@+id/dpad_typing_save"
+                        style="@style/DpadToolbarButton"
+                        android:contentDescription="@string/dpad_save"
+                        android:src="@drawable/ic_check_vector" />
+
+                    <ImageButton
+                        android:id="@+id/dpad_typing_bullets"
+                        style="@style/DpadToolbarButton"
+                        android:contentDescription="@string/dpad_bullets"
+                        android:src="@drawable/ic_dpad_bullets" />
+
+                    <ImageButton
+                        android:id="@+id/dpad_typing_numbers"
+                        style="@style/DpadToolbarButton"
+                        android:contentDescription="@string/dpad_numbers"
+                        android:src="@drawable/ic_dpad_numbers" />
+
+                    <ImageButton
+                        android:id="@+id/dpad_typing_date_time"
+                        style="@style/DpadToolbarButton"
+                        android:contentDescription="@string/dpad_date_time"
+                        android:src="@drawable/ic_clock_vector" />
+
+                    <ImageButton
+                        android:id="@+id/dpad_typing_undo"
+                        style="@style/DpadToolbarButton"
+                        android:contentDescription="@string/dpad_undo"
+                        android:src="@drawable/ic_undo_vector" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <ImageButton
+                        android:id="@+id/dpad_typing_more"
+                        style="@style/DpadToolbarButton"
+                        android:contentDescription="@string/dpad_note_actions"
+                        android:src="@drawable/ic_three_dots_vector" />
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
 
         <RelativeLayout

@@ -5,7 +5,6 @@
     <string name="new_note">Lisa uus märge</string>
     <string name="no_title">Palun pane oma märkele nimi</string>
     <string name="title_taken">Sellise nimega märge on juba olemas</string>
-    <string name="open_note">Ava märge</string>
     <string name="delete_note">Kustuta märge</string>
     <string name="delete_note_prompt_message">Kas sa oled kindel, et soovid kustutada „%s“ märget\?</string>
     <string name="pick_a_note">Vali märge</string>
@@ -14,8 +13,6 @@
     <string name="create_new_note">Loo uus märge</string>
     <string name="add_to_note">Lisa märkmele</string>
     <string name="unsaved_changes_warning">Sul on salvestamata muudatusi. Mida sa tahad nendega teha\?</string>
-    <string name="note_shown_widget">Vidinas näidatav märge:</string>
-    <string name="show_note_title">Näita märkme pealkirja</string>
     <string name="new_note_type">Uue märkme tüüp:</string>
     <string name="text_note">Tekstimärge</string>
     <string name="lock_note">Lukusta märge</string>
@@ -61,20 +58,12 @@
     <string name="checklist">Tööde loend</string>
     <string name="checklists">Tööde loendid</string>
     <string name="add_new_checklist_item">Lisa tööde loendisse uus kirje</string>
-    <string name="add_new_checklist_items">Lisa tööde loendisse uued kirjed</string>
-    <string name="checklist_is_empty">Tööde loend on tühi</string>
     <string name="delete_checked_items">Kustuta tehtuks märgitud kirjed</string>
-    <string name="add_to_the_top">Lisa ülaossa</string>
     <string name="import_folder">Impordi kaust</string>
     <string name="export_notes">Ekspordi märkmed</string>
     <string name="import_notes">Impordi märkmed</string>
     <string name="import_notes_pro">Impordi märkmed (Pro)</string>
-    <string name="faq_1_title">Kuidas ma saan muuta vidinate värvi\?</string>
-    <string name="faq_1_text">Kui sa kasutad vaid üht vidinat, siis kas saad ta uuesti luua või kasutada rakenduse seadistusi värvide kohandamiseks. Kui sul on pidevas kasutuses mitu vidinat, siis rakenduste seadistuste nupp ei toimi. Kuna rakendus võimaldab eri vidinatele määrata erinevaid värve, siis sa pead muudetava vidina uuesti looma.</string>
-    <string name="widget_config">Täname, et kasutad Fossify Märkmikku.
-\nTeavet kõikide Fossify rakenduste kohta leiad fossify.org saidist.</string>
     <string name="password_protect_note_deletion">Kaitse märkme kustutamist salasõnaga</string>
-    <string name="this_note_is_linked">See märge viitab kohalikule failile.</string>
     <string name="allow_alarm_automatic_backups">Kui soovid märkmetest teha varukoopiaid, siis palun anna süsteemi seadistusest rakendusele õigused tegevuste ajastamiseks.</string>
     <plurals name="num_checked_items">
         <item quantity="one">%d märgitud kirje</item>

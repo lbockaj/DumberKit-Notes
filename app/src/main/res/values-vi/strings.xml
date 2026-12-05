@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_launcher_name">Ghi Chú</string>
-    <string name="widget_config">Cảm ơn bạn đã sử dụng Ghi chú Fossify.
-\nĐể biết thêm ứng dụng từ Fossify, vui lòng truy cập fossify.org.</string>
     <string name="cannot_share_empty_text">Không thể chia sẻ văn bản trống</string>
     <string name="new_note">Thêm ghi chú mới</string>
     <string name="no_title">Vui lòng đặt tên cho ghi chú của bạn</string>
     <string name="title_taken">Một ghi chú với tiêu đề đó đã tồn tại</string>
-    <string name="open_note">Ghi chú mở</string>
     <string name="delete_note">Xóa ghi chú</string>
     <string name="delete_note_prompt_message">Bạn có chắc chắn muốn xóa ghi chú \"%s\" không?</string>
     <string name="pick_a_note">Chọn một ghi chú</string>
@@ -16,8 +13,6 @@
     <string name="create_new_note">Tạo ghi chú mới</string>
     <string name="add_to_note">Thêm vào ghi chú</string>
     <string name="unsaved_changes_warning">Bạn có một số thay đổi chưa được lưu. Bạn muốn làm gì với chúng?</string>
-    <string name="note_shown_widget">Ghi chú hiển thị trong tiện ích:</string>
-    <string name="show_note_title">Hiển thị tiêu đề ghi chú</string>
     <string name="new_note_type">Loại ghi chú mới:</string>
     <string name="text_note">Ghi chú văn bản</string>
     <string name="lock_note">Khóa ghi chú</string>
@@ -60,15 +55,9 @@
     <string name="checklist">Danh sách kiểm tra</string>
     <string name="checklists">Danh sách kiểm tra</string>
     <string name="add_new_checklist_item">Thêm một mục mới trong danh sách kiểm tra</string>
-    <string name="add_new_checklist_items">Thêm các mục mới trong danh sách kiểm tra</string>
-    <string name="checklist_is_empty">Danh sách kiểm tra trống</string>
     <string name="delete_checked_items">Xóa các mục đã hoàn thành</string>
-    <string name="add_to_the_top">Thêm trên đầu</string>
     <string name="import_folder">Nhập thư mục</string>
     <string name="export_notes">Xuất tất cả các ghi chú</string>
     <string name="import_notes">Nhập ghi chú</string>
     <string name="import_notes_pro">Nhập ghi chú (Bản trả phí)</string>
-    <string name="faq_1_title">Làm cách nào để thay đổi màu tiện ích?</string>
-    <string name="faq_1_text">Trong trường hợp bạn chỉ có 1 tiện ích con đang hoạt động, bạn có thể tạo lại nó hoặc sử dụng nút trong cài đặt ứng dụng để tùy chỉnh nó. Nếu bạn có nhiều tiện ích con đang hoạt động, nút trong cài đặt ứng dụng sẽ không khả dụng. Vì ứng dụng hỗ trợ tùy chỉnh màu sắc cho mỗi tiện ích, bạn sẽ phải tạo lại tiện ích mà bạn muốn tùy chỉnh.</string>
-    <string name="this_note_is_linked">Ghi chú này được liên kết với một tệp cục bộ.</string>
 </resources>

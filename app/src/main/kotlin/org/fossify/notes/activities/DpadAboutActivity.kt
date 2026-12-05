@@ -31,7 +31,8 @@ class DpadAboutActivity : SimpleActivity() {
         R.string.dpad_about_note to listOf(
             R.string.dpad_key_up_down to R.string.dpad_key_note_up_down,
             R.string.dpad_key_ok to R.string.dpad_key_note_ok,
-            R.string.dpad_key_down_at_end to R.string.dpad_key_note_down,
+            R.string.dpad_key_down_at_end to R.string.dpad_key_note_bar,
+            R.string.dpad_key_back_hold to R.string.dpad_key_note_down,
             R.string.dpad_key_menu to R.string.dpad_key_note_menu,
             R.string.dpad_key_back to R.string.dpad_key_note_back
         ),

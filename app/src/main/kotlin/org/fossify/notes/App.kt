@@ -26,6 +26,7 @@ import org.fossify.commons.extensions.setFillWithStroke
 import org.fossify.commons.helpers.IS_SYSTEM_THEME_ENABLED
 import org.fossify.commons.helpers.PREFS_KEY
 import org.fossify.commons.helpers.SIDELOADING_FALSE
+import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.views.MyAppBarLayout
 import org.fossify.notes.helpers.applyDpadFocusHighlight
 import org.fossify.notes.helpers.dpadCompactTopBar
@@ -33,16 +34,17 @@ import org.fossify.notes.helpers.ignoreTouches
 import org.fossify.notes.helpers.removeModdedAppWarning
 
 // set once: from then on the icon color is the one picked in the settings
-private const val AMBER_ICON_SET = "dumberkit_amber_icon"
+private const val YELLOW_ICON_SET = "dumberkit_yellow_icon"
 
 class App : FossifyApp() {
     override val isAppLockFeatureAvailable = true
 
     override fun onCreate() {
         super.onCreate()
-        useAmberIconByDefault()
+        useYellowIconByDefault()
         useSystemThemeByDefault()
-        syncLauncherIconColor()
+        // asks the system about up to 19 launcher entries, not needed for the first screen
+        ensureBackgroundThread { syncLauncherIconColor() }
         // Commons calls any build without one of its unused images (removed by the release shrinker) a "fake version"
         // and sends people to its website; this app is built from its own source on purpose
         baseConfig.appSideloadingStatus = SIDELOADING_FALSE
@@ -200,22 +202,23 @@ class App : FossifyApp() {
     }
 
     /**
-     * Amber is DumberKit Notes' color (launcher icon and the icon color in the settings), not Commons' green. A fresh
-     * install already has the amber launcher entry enabled (see the manifest).
+     * Yellow is DumberKit Notes' color (launcher icon and the icon color in the settings), not Commons' green. A fresh
+     * install already has the yellow launcher entry enabled (see the manifest); installs from before, still amber,
+     * switch once.
      */
-    private fun useAmberIconByDefault() {
+    private fun useYellowIconByDefault() {
         // Commons' check for old installs with an orange icon switches the icon to green, never wanted here
         baseConfig.wasOrangeIconChecked = true
 
         val prefs = getSharedPreferences(PREFS_KEY, MODE_PRIVATE)
-        if (prefs.getBoolean(AMBER_ICON_SET, false)) {
+        if (prefs.getBoolean(YELLOW_ICON_SET, false)) {
             return
         }
 
-        val amber = ContextCompat.getColor(this, org.fossify.commons.R.color.md_amber_700)
-        baseConfig.appIconColor = amber
-        baseConfig.lastIconColor = amber
-        prefs.edit().putBoolean(AMBER_ICON_SET, true).apply()
+        val yellow = ContextCompat.getColor(this, org.fossify.commons.R.color.md_yellow_700)
+        baseConfig.appIconColor = yellow
+        baseConfig.lastIconColor = yellow
+        prefs.edit().putBoolean(YELLOW_ICON_SET, true).apply()
     }
 
     /** The "System" color theme unless one was chosen; Commons only defaults to it on Android 12+. */

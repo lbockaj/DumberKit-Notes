@@ -98,14 +98,11 @@ class SettingsActivity : SimpleActivity() {
         setupDisplaySuccess()
         setupClickableLinks()
         setupMonospacedFont()
-        setupShowKeyboard()
-        setupShowNotePicker()
         setupMoveUndoneChecklistItems()
         setupShowWordCount()
         setupEnableLineWrap()
         setupFontSize()
         setupGravity()
-        setupCursorPlacement()
         setupIncognitoMode()
         setupNotesExport()
         setupNotesImport()
@@ -218,26 +215,6 @@ class SettingsActivity : SimpleActivity() {
         }
     }
 
-    private fun setupShowKeyboard() {
-        binding.settingsShowKeyboard.isChecked = config.showKeyboard
-        binding.settingsShowKeyboardHolder.setOnClickListener {
-            binding.settingsShowKeyboard.toggle()
-            config.showKeyboard = binding.settingsShowKeyboard.isChecked
-        }
-    }
-
-    private fun setupShowNotePicker() {
-        NotesHelper(this).getNotes {
-            binding.settingsShowNotePickerHolder.beVisibleIf(it.size > 1)
-        }
-
-        binding.settingsShowNotePicker.isChecked = config.showNotePicker
-        binding.settingsShowNotePickerHolder.setOnClickListener {
-            binding.settingsShowNotePicker.toggle()
-            config.showNotePicker = binding.settingsShowNotePicker.isChecked
-        }
-    }
-
     private fun setupMoveUndoneChecklistItems() {
         binding.settingsMoveUndoneChecklistItems.isChecked = config.moveDoneChecklistItems
         binding.settingsMoveUndoneChecklistItemsHolder.setOnClickListener {
@@ -321,14 +298,6 @@ class SettingsActivity : SimpleActivity() {
     }
 
     private fun getGravityText() = getGravityOptionLabel(config.gravity)
-
-    private fun setupCursorPlacement() {
-        binding.settingsCursorPlacement.isChecked = config.placeCursorToEnd
-        binding.settingsCursorPlacementHolder.setOnClickListener {
-            binding.settingsCursorPlacement.toggle()
-            config.placeCursorToEnd = binding.settingsCursorPlacement.isChecked
-        }
-    }
 
     private fun setupIncognitoMode() {
         binding.settingsUseIncognitoMode.isChecked = config.useIncognitoMode

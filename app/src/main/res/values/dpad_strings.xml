@@ -8,6 +8,13 @@
     <!-- note list -->
     <string name="dpad_new_note">New note</string>
     <string name="dpad_done">Done</string>
+    <string name="dpad_typing_hint">Hold Back: done</string>
+    <string name="dpad_save">Save</string>
+    <string name="dpad_bullets">Bullets</string>
+    <string name="dpad_numbers">Numbering</string>
+    <string name="dpad_date_time">Date and time</string>
+    <string name="dpad_undo">Undo</string>
+    <string name="dpad_note_actions">Note actions</string>
     <string name="dpad_add_items">Add items</string>
     <!-- about -->
     <string name="dpad_about_app_name" translatable="false">DumberKit: Notes</string>
@@ -21,8 +28,9 @@
     <string name="dpad_key_star" translatable="false">*</string>
     <string name="dpad_key_menu" translatable="false">Menu</string>
     <string name="dpad_key_back">Back</string>
+    <string name="dpad_key_back_hold">Hold Back</string>
     <string name="dpad_key_ok_hold">Hold OK</string>
-    <string name="dpad_key_down_at_end">↓ at the end</string>
+    <string name="dpad_key_down_at_end">↓ on the last line</string>
     <string name="dpad_key_add_items">+ Add items</string>
     <string name="dpad_about_main">Notes</string>
     <string name="dpad_key_main_up_down">Move in the list; above the first note: \"+ New note\", then the top bar (jump to letter, search, menu)</string>
@@ -34,6 +42,7 @@
     <string name="dpad_about_note">Text note</string>
     <string name="dpad_key_note_up_down">Scroll the text; while typing: move the cursor</string>
     <string name="dpad_key_note_ok">Start typing at the end of the text; while typing: a new line</string>
+    <string name="dpad_key_note_bar">While typing: the bar at the bottom – save, bullets, numbering, date and time, undo, the note\'s actions; ↑ back to the text</string>
     <string name="dpad_key_note_down">Stop typing</string>
     <string name="dpad_key_note_menu">Done (while typing), rename, share, lock, export, delete…</string>
     <string name="dpad_key_note_back">Back to the notes, saved automatically</string>

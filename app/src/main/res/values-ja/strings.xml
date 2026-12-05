@@ -5,7 +5,6 @@
     <string name="new_note">新しいメモを追加</string>
     <string name="no_title">メモに名前をつけてください</string>
     <string name="title_taken">そのタイトルのメモはすでに存在します</string>
-    <string name="open_note">メモを開く</string>
     <string name="delete_note">メモを削除</string>
     <string name="delete_note_prompt_message">メモ \"%s\" を削除してもよろしいですか？</string>
     <string name="pick_a_note">メモを選択</string>
@@ -14,8 +13,6 @@
     <string name="create_new_note">新しいメモを作成</string>
     <string name="add_to_note">メモに追加</string>
     <string name="unsaved_changes_warning">未保存の変更があります。どのように対応しますか？</string>
-    <string name="note_shown_widget">ウィジェットに表示中のメモ:</string>
-    <string name="show_note_title">メモのタイトルを表示</string>
     <string name="new_note_type">新しいメモの種類:</string>
     <string name="text_note">テキストメモ</string>
     <string name="lock_note">メモをロック</string>
@@ -58,17 +55,11 @@
     <string name="checklist">チェックリスト</string>
     <string name="checklists">チェックリスト</string>
     <string name="add_new_checklist_item">新しいチェックリスト項目を追加</string>
-    <string name="add_new_checklist_items">新しいチェックリスト項目を追加</string>
-    <string name="checklist_is_empty">チェックリストが空です</string>
     <string name="delete_checked_items">完了した項目を削除</string>
-    <string name="add_to_the_top">上部に追加</string>
     <string name="import_folder">フォルダからインポート</string>
     <string name="export_notes">メモをすべてエクスポート</string>
     <string name="import_notes">メモをインポート</string>
     <string name="import_notes_pro">メモをインポート (Pro)</string>
-    <string name="faq_1_title">ウィジェットの色はどう変更できますか？</string>
-    <string name="faq_1_text">アクティブなウィジェットが一つしかない場合、ウィジェットを再作成するか、アプリ設定内のボタンを押してカスタマイズできます。アクティブなウィジェットが複数ある場合、アプリ設定内のボタンは使用できません。アプリはウィジェットごとの色のカスタマイズをサポートしているので、カスタマイズしたいウィジェットは再作成する必要があります。</string>
-    <string name="widget_config">Fossify Notesをご利用いただきありがとうございます。\nFossifyからより多くのアプリのために、訪問してくださいfossify.org...</string>
     <string name="unlock_notes">ノートのロックを解除する</string>
     <string name="found_locked_notes_info">以下のノートはロックされています。1つずつロックを解除するか、エクスポートをスキップしてください。</string>
 </resources>

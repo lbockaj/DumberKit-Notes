@@ -5,7 +5,6 @@
     <string name="new_note">Přidat novou poznámku</string>
     <string name="no_title">Prosím, pojmenujte poznámku</string>
     <string name="title_taken">Poznámka s tímto názvem již existuje</string>
-    <string name="open_note">Otevřít poznámku</string>
     <string name="delete_note">Odstranit poznámku</string>
     <string name="delete_note_prompt_message">Opravdu chcete smazat poznámku „%s“\?</string>
     <string name="pick_a_note">Zvolte poznámku</string>
@@ -14,8 +13,6 @@
     <string name="create_new_note">Vytvořit novou poznámku</string>
     <string name="add_to_note">Přidat k poznámce</string>
     <string name="unsaved_changes_warning">Máte nějaké neuložené změny. Co s nimi chcete udělat\?</string>
-    <string name="note_shown_widget">Poznámka zobrazená ve widgetu:</string>
-    <string name="show_note_title">Zobrazit název poznámky</string>
     <string name="new_note_type">Typ nové poznámky:</string>
     <string name="text_note">Textová poznámka</string>
     <string name="lock_note">Zamknout poznámku</string>
@@ -61,20 +58,12 @@
     <string name="checklist">Seznam položek</string>
     <string name="checklists">Seznamy položek</string>
     <string name="add_new_checklist_item">Přidat do seznamu novou položku</string>
-    <string name="add_new_checklist_items">Přidat do seznamu nové položky</string>
-    <string name="checklist_is_empty">Seznam položek je prázdný</string>
     <string name="delete_checked_items">Odstranit splněné položky seznamu</string>
     <string name="import_folder">Importovat složku</string>
     <string name="export_notes">Exportovat poznámky</string>
     <string name="import_notes">Importovat poznámky</string>
     <string name="import_notes_pro">Importovat poznámky (Pro)</string>
-    <string name="faq_1_title">Jak mohu změnit barvu widgetů\?</string>
-    <string name="faq_1_text">V případě, že máte pouze 1 aktivní widget, můžete jej buď znovu vytvořit, nebo použít tlačítko v nastavení aplikace na změnu barvy. Pokud máte widgetů víc, tlačítko v nastavení aplikace zmizí. Protože aplikace podporuje různé barvy pro každý widget, budete muset znovu vytvořit ten widget, jehož barvy chcete změnit.</string>
-    <string name="widget_config">Děkujeme za používání aplikace Fossify Notes.
-\nPro další aplikace od Fossify navštivte fossify.org.</string>
-    <string name="add_to_the_top">Přidat nahoru</string>
     <string name="password_protect_note_deletion">Odstranění ochrany poznámky heslem</string>
-    <string name="this_note_is_linked">Tato poznámka je propojená s místním souborem.</string>
     <string name="allow_alarm_automatic_backups">Pro automatické zálohování poznámek prosím udělte aplikaci oprávnění k plánování přesných budíků.</string>
     <string name="num_checked_items">%d zaškrtnutých položek</string>
     <string name="use_for_this_checklist">Použít pouze pro tento seznam</string>

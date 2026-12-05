@@ -23,9 +23,9 @@
         android:name=".App"
         android:allowBackup="true"
         android:appCategory="productivity"
-        android:icon="@mipmap/ic_launcher_amber"
+        android:icon="@mipmap/ic_launcher_yellow"
         android:label="@string/app_launcher_name"
-        android:roundIcon="@mipmap/ic_launcher_amber"
+        android:roundIcon="@mipmap/ic_launcher_yellow"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
@@ -33,7 +33,8 @@
             android:name=".activities.MainActivity"
             android:configChanges="orientation"
             android:exported="true"
-            android:launchMode="singleTask">
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
 
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
@@ -279,7 +280,7 @@
 
         <activity-alias
             android:name="com.dumberkit.notes.activities.SplashActivity.Yellow"
-            android:enabled="false"
+            android:enabled="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_yellow"
             android:roundIcon="@mipmap/ic_launcher_yellow"
@@ -293,7 +294,7 @@
 
         <activity-alias
             android:name="com.dumberkit.notes.activities.SplashActivity.Amber"
-            android:enabled="true"
+            android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_amber"
             android:roundIcon="@mipmap/ic_launcher_amber"

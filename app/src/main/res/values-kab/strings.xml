@@ -5,7 +5,6 @@
     <string name="left">Zelmaḍ</string>
     <string name="center">Talemmast</string>
     <string name="right">Yeffus</string>
-    <string name="open_note">Ldi tazmilt</string>
     <string name="delete_note">Kkes tazmilt</string>
     <string name="rename_note">Snifel idem n tezmilt</string>
     <string name="general_note">Tazmilt tamatut</string>
@@ -15,7 +14,6 @@
     <string name="autosave_notes">Asekles awurman n tezmilin</string>
     <string name="pick_a_note">Fren yiwet n tezmilt</string>
     <string name="add_to_note">Rnu ar tezmilt</string>
-    <string name="show_note_title">Sken-d azwel n tezmilt</string>
     <string name="delete_note_prompt_message">Tebɣiḍ ad tekkseḍ tazmilt \"%s\"?</string>
     <string name="unsaved_changes_warning">Tesɛiḍ kra n yibeddilen ur nettwasekles ara. D acu i tebɣiḍ ad txedmeḍ yid-sen?</string>
     <string name="new_note_type">Anaw n tezmilt tamaynut:</string>
@@ -26,16 +24,13 @@
     <string name="note_saved_successfully">Tazmilt \"%s\" tettwasekles akken iwata</string>
     <string name="note_exported_successfully">Tazmilt \"%s\" tettwasifeḍ akken iwata</string>
     <string name="only_export_file_content">Sifeḍ kan agbur n ufaylu amiran\n(Abeddel n tezmilt ur yettḥaz ara afaylu)</string>
-    <string name="this_note_is_linked">Tazmilt-a teqqen ɣer ufaylu adigan.</string>
     <string name="display_success_message">Sken iznan n usekles i yeddan akken iwata</string>
     <string name="show_character_count">Sken-d amḍan n isekkilen</string>
-    <string name="widget_config">Tanemmirt imi ay tesqedced tizmilin Fossify.\nI wugar n yisnasen seg Fossify, Ma ulac aɣilif rzu ɣer fossify.org.</string>
     <string name="cannot_share_empty_text">Ur tezmireḍ ara ad tebḍuḍ aḍris ilem</string>
     <string name="new_note">Rnu tazmilt tamaynut</string>
     <string name="no_title">Ttxil-k-m semmi i tazmilt-ik-im</string>
     <string name="title_taken">Tazmilt s uzwel-agi tella yakan</string>
     <string name="create_new_note">Snulfu-d tazmilt tamaynut</string>
-    <string name="note_shown_widget">Tazmilt tban-d deg uwiǧit:</string>
     <string name="lock_note">Ṣekker tazmilt</string>
     <string name="unlock_note">Kkes aṣekker n tizmilt</string>
     <string name="found_locked_notes_info">Tizmilin-agi ttwasekkṛent. Tzemreḍ ya ad ten-id-teldiḍ yiwet s yiwet, neɣ zgel asifeḍ-nsent.</string>
@@ -62,11 +57,8 @@
     <string name="checklist">Umuɣ n usenqed</string>
     <string name="checklists">Umuɣen n usenqed</string>
     <string name="add_new_checklist_item">Rnu aferdis n wumuɣ n usenqed amaynut</string>
-    <string name="add_new_checklist_items">Rnu iferdisen n wumuɣ n usenqed amaynut</string>
-    <string name="checklist_is_empty">Umuɣ n usefqed d ilem</string>
     <string name="delete_checked_items">Kkes iferdisen yettwasneqden</string>
     <string name="uncheck_all_items">Kkes akk asenqed i yiferdisen</string>
-    <string name="add_to_the_top">Rnu ɣer tqacuct</string>
     <string name="use_for_this_checklist">Seqdec kan i tebdart-agi n usenqed</string>
     <plurals name="num_checked_items">
         <item quantity="one">%d Uferdis ittwasenqed</item>
@@ -76,6 +68,4 @@
     <string name="export_notes">Sifeḍ tizmilin</string>
     <string name="import_notes">Kter tizmilin</string>
     <string name="import_notes_pro">Kter tizmilin (Pro)</string>
-    <string name="faq_1_title">Amek ay zemreɣ ad beddleɣ ini n yiwiǧiten?</string>
-    <string name="faq_1_text">Ma tesɛiḍ kan 1 n uwiǧet urmid, tzemreḍ ad tgeḍ tulsa n usnulfu, neɣ seqdec taqeffalt deg iɣewwaṛen n usnas akken ad tsagneḍ. Ma yella ɣur-k deqs n yiwiǧiten urmiden, taqeffalt n iɣewwaṛen n usnas ur tettili ara. Imi asnas-a yessefrak asagen n yini i yal awiǧet, yessefk ad as-talsed i usnulfu n uwiǧet i tebɣiḍ ad teggeḍ asagen.</string>
 </resources>

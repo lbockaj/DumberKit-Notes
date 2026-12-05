@@ -5,7 +5,6 @@
     <string name="new_note">เพิ่มโน็ตใหม่</string>
     <string name="no_title">โปรดตั้งชื่อโน็ตของคุณ</string>
     <string name="title_taken">โน็ตในชื่อนั้นมีอยู่แล้ว</string>
-    <string name="open_note">เปิดโน็ต</string>
     <string name="delete_note">ลบโน็ต</string>
     <string name="delete_note_prompt_message">คุณแน่ใจว่าคุณอยากจะลบ \"%s\"\?</string>
     <string name="pick_a_note">เลือกโน็ต</string>
@@ -14,8 +13,6 @@
     <string name="create_new_note">สร้างโน็ตใหม่</string>
     <string name="add_to_note">เพิ่มไปที่โน็ต</string>
     <string name="unsaved_changes_warning">คุณมีบางอย่างที่ไม่ได้บันทึก คุณอยากจะทำอะไรกับมัน\?</string>
-    <string name="note_shown_widget">โน็ตที่แสดงในวิดเจ็ต:</string>
-    <string name="show_note_title">แสดงชื่อของโน็ต</string>
     <string name="new_note_type">ชนิดของโน็ตใหม่:</string>
     <string name="text_note">โน็ตข้อความ</string>
     <string name="lock_note">ล็อกโน็ต</string>
@@ -58,13 +55,9 @@
     <string name="checklist">รายการตรวจสอบ</string>
     <string name="checklists">รายการตรวจสอบ</string>
     <string name="add_new_checklist_item">เพิ่มรายการตรวจสอบใหม่</string>
-    <string name="add_new_checklist_items">เพิ่มรายการตรวจสอบใหม่</string>
-    <string name="checklist_is_empty">รายการตรวจนั้นว่างเปล่า</string>
     <string name="delete_checked_items">ลบของที่เรียบร้อยแล้ว</string>
     <string name="import_folder">เอาโฟลเดอร์เข้า</string>
     <string name="export_notes">ส่งออกโน็ตทุกตัว</string>
     <string name="import_notes">นำเข้าโน็ตทุกตัว</string>
     <string name="import_notes_pro">นำเข้าโน็ต (โปร)</string>
-    <string name="faq_1_title">เปลี่ยนสีวิดเจ็ตอย่างไร\?</string>
-    <string name="faq_1_text">ในกรณีที่คุณมีวิดเจ็ตตัวเดียว คุณสามารถสร้างใหม่ได้ หรือ ใช้ปุ่มในการตั้งค่าของแอปเพื่อตกแต่งมัน ถ้าคุณมีวิดเจ็ตหลายตัว ปุ่มในการตั้งค่าของแอปจะไม่มีอยู่ เพราะว่าแอปสนับสนุนการตกแต่งสีในแต่ละวิดเจ็ต คุณจะต้องสร้างวิดเจ็ตที่ต้องการใหม่เพื่อตกแต่ง</string>
 </resources>
