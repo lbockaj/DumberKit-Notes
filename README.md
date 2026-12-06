@@ -102,8 +102,9 @@ Every option is a row you can reach with the arrows, the lists open as dialogs w
 
 ## Install
 
-There's no release yet; build the APK yourself (see below), open it on the phone and allow installing apps from that
-source when Android asks. Start **Notes** with the yellow icon.
+1. Download `dumberkit-notes.apk` from the [latest release](../../releases/latest).
+2. Open it on the phone and allow installing apps from that source when Android asks.
+3. Start **Notes** with the yellow icon.
 
 Requires Android 8.0 or newer.
 

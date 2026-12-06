@@ -1,0 +1,1 @@
+First release: all notes in one list with a small icon for text notes and checklists, notes open for reading, a bar with save, bullets, numbering and date while typing, checklists for the keys, PIN locks typed on the keypad, and a yellow notepad icon in the DumberKit style.
